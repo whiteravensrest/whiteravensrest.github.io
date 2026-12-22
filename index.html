@@ -1863,7 +1863,7 @@
         const resetResBtn = document.getElementById('reset-reservation-btn');
         const resDateInput = document.getElementById('res-date');
 
-        const todayStr = new Date().toISOString().split('T')[0];
+        const todayStr = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
         resDateInput.value = todayStr;
         resDateInput.min = todayStr;
 
@@ -2156,7 +2156,7 @@
     <script src="./js/config.js"></script>
 
     <!-- White Raven frontend -->
-    <script src="./js/frontend.js?v=20261222-02"></script>
+    <script src="./js/frontend.js?v=20261222-03"></script>
 
 </body>
 </html>

@@ -1074,6 +1074,13 @@ function renderStaff() {
                     ${E(person.biography || "尚未設定介紹")}
                 </p>
 
+                ${person.service_description?.trim() ? `
+                    <div style="border-top:1px solid var(--bronze,#a98752);padding-top:12px;margin-top:12px">
+                        <strong>服務內容</strong>
+                        <p class="muted" style="white-space:pre-wrap;overflow-wrap:anywhere">${E(person.service_description)}</p>
+                    </div>
+                ` : ""}
+
                 <div class="card-actions">
 
                     <button
@@ -1618,6 +1625,12 @@ function openEditor(type, id = null) {
             )}
 
             ${textareaField(
+                "服務內容",
+                "service_description",
+                person.service_description
+            )}
+
+            ${textareaField(
                 "角色代表台詞",
                 "quote",
                 person.quote
@@ -1877,6 +1890,7 @@ $("editor-form").addEventListener(
                     title: get("title"),
                     en_title: get("en_title"),
                     biography: get("biography"),
+                    service_description: get("service_description"),
                     quote: get("quote"),
                     image_url: imageURL,
                     image_position_x: staffCropValue(get("image_position_x"), 0, 100, 50),

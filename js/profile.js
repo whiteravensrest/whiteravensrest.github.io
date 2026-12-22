@@ -1,6 +1,6 @@
 // ==================================================
 // 白鴉之憩 THE WHITE RAVEN'S REST
-// 個人駐館卷宗 V1.2
+// 個人駐館卷宗 V1.3
 // 員工照片構圖調整系統
 // ==================================================
 
@@ -186,6 +186,22 @@
     // 登入驗證
     // ==========================================
 
+    async function getProfileWithServiceDescription() {
+        const profile = await request(
+            db.rpc("raven_get_my_profile")
+        );
+        if (!profile) return null;
+
+        const serviceDescription = await request(
+            db.rpc("raven_get_my_service_description")
+        );
+
+        return {
+            ...profile,
+            service_description: serviceDescription ?? ""
+        };
+    }
+
     async function verifySession() {
 
         if (!db) {
@@ -209,9 +225,7 @@
 
         state.user = data.user;
 
-        state.profile = await request(
-            db.rpc("raven_get_my_profile")
-        );
+        state.profile = await getProfileWithServiceDescription();
 
         if (!state.profile) {
 
@@ -716,6 +730,15 @@
 
             "尚未設定個人介紹。";
 
+        const serviceDescription =
+            $("profile-service-description").value.trim();
+
+        $("preview-service-description").textContent =
+            serviceDescription;
+
+        $("preview-service-description-section").hidden =
+            !serviceDescription;
+
         const quoteElement = $("preview-quote");
 
         quoteElement.textContent =
@@ -742,6 +765,9 @@
 
         $("profile-quote").value =
             state.profile.quote || "";
+
+        $("profile-service-description").value =
+            state.profile.service_description || "";
 
         $("image-url").value =
             state.profile.image_url || "";
@@ -1161,6 +1187,8 @@
 
             "profile-quote",
 
+            "profile-service-description",
+
             "image-position-x",
 
             "image-position-y",
@@ -1215,6 +1243,9 @@
 
         const quote =
             $("profile-quote").value.trim();
+
+        const serviceDescription =
+            $("profile-service-description").value.trim();
 
         const enteredURL =
             $("image-url").value.trim();
@@ -1352,19 +1383,37 @@
 
             }
 
+            // 原有資料及服務內容使用既有的兩支獨立 RPC。
+            // 若第二支失敗，保留編輯內容，並如實提示部分儲存。
+            const previousService = state.profile.service_description ?? "";
+
             state.profile = {
-
                 ...state.profile,
-
-                ...result
-
+                ...result,
+                service_description: previousService
             };
+
+            try {
+                await request(
+                    db.rpc("raven_update_my_service_description", {
+                        p_service_description: serviceDescription
+                    })
+                );
+            } catch (error) {
+                setDirty(true);
+                throw new Error(
+                    "個人資料與照片構圖已儲存，但服務內容未能儲存。請再次儲存服務內容。原因：" +
+                    (error?.message || "未知錯誤")
+                );
+            }
+
+            state.profile.service_description = serviceDescription;
 
             fillProfileForm();
 
             showMessage(
 
-                "個人資料及照片構圖已成功儲存。",
+                "個人資料、服務內容及照片構圖已成功儲存。",
 
                 "success",
 
@@ -1451,11 +1500,7 @@
 
         try {
 
-            const profile = await request(
-
-                db.rpc("raven_get_my_profile")
-
-            );
+            const profile = await getProfileWithServiceDescription();
 
             if (
 
@@ -1574,6 +1619,14 @@
 
             }
 
+        );
+
+        $("profile-service-description").addEventListener(
+            "input",
+            () => {
+                updateTextPreview();
+                setDirty(true);
+            }
         );
 
         $("image-file").addEventListener(

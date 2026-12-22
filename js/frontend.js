@@ -1796,7 +1796,7 @@ const staffGrid = staffSection?.querySelector(".grid");
                     $("res-time").value;
 
                 const time = originalTime
-                    .match(/^\\d{2}:\\d{2}/)?.[0];
+                    .match(/^\d{2}:\d{2}/)?.[0];
 
                 const guestText =
                     $("res-guests").value;

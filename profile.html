@@ -628,6 +628,25 @@
                         </div>
 
 
+                        <!-- 服務內容 -->
+
+                        <div class="form-section">
+                            <h4>
+                                <i class="fa-solid fa-concierge-bell"></i>
+                                服務內容
+                            </h4>
+                            <label class="field-label" for="profile-service-description">
+                                您提供的服務
+                            </label>
+                            <textarea id="profile-service-description"
+                                      rows="6"
+                                      placeholder="例如：旅人陪伴、角色扮演互動、餐點推薦或其他特色服務..."></textarea>
+                            <div class="field-footer">
+                                <small>可自由填寫多行文字；未填寫時前臺不顯示。</small>
+                            </div>
+                        </div>
+
+
                         <!-- 代表台詞 -->
 
                         <div class="form-section">
@@ -798,6 +817,17 @@
 
                                 </p>
 
+                                <div id="preview-service-description-section"
+                                     style="width:100%;margin:16px 0;padding-top:12px;border-top:1px solid rgba(153,114,59,.45)"
+                                     hidden>
+                                    <h4 style="color:#8b261d;font-weight:700;margin:0 0 8px">
+                                        <i class="fa-solid fa-concierge-bell"></i> 服務內容
+                                    </h4>
+                                    <p id="preview-service-description"
+                                       class="preview-biography"
+                                       style="white-space:pre-wrap;overflow-wrap:anywhere"></p>
+                                </div>
+
                                 <blockquote id="preview-quote"
                                             class="preview-quote"
                                             hidden>
@@ -812,7 +842,7 @@
 
                             <i class="fa-solid fa-eye"></i>
 
-                            照片位置、縮放比例與人物介紹皆會即時預覽，
+                            照片位置、縮放比例、人物介紹與服務內容皆會即時預覽，
                             按下儲存後才會更新正式網站。
 
                         </div>
@@ -927,7 +957,7 @@
 
             <small>
 
-                個人駐館卷宗・館務管理系統 V1.2
+                個人駐館卷宗・館務管理系統 V1.3
 
             </small>
 
@@ -948,7 +978,7 @@
 
     <!-- 個人資料及照片構圖管理 -->
 
-    <script src="./js/profile.js"></script>
+    <script src="./js/profile.js?v=20261222-service1"></script>
 
 </body>
 

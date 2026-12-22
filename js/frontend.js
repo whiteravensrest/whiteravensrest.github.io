@@ -1784,47 +1784,44 @@ const staffGrid = staffSection?.querySelector(".grid");
 
                 if (reservationSubmitting) return;
 
-                const name = $("guest-name")
-                    .value.trim();
+                // Read the actual selected values; report the exact invalid field.
+                const name = $("guest-name").value.trim();
+                const contact = $("guest-contact").value.trim();
+                const date = $("res-date").value.trim();
+                const timeField = $("res-time");
+                const guestField = $("res-guests");
+                const originalTime = timeField.value.trim();
+                const guestText = guestField.value.trim();
+                const time = originalTime.normalize("NFKC").slice(0, 5);
+                const guestCount = Number.parseInt(guestText.normalize("NFKC"), 10);
+                // The only available reservation area is the upstairs room.
+                const zone = "二樓包廂";
+                const notes = $("res-notes").value.trim();
 
-                const contact = $("guest-contact")
-                    .value.trim();
+                function invalidField(id, message) {
+                    showToast(message);
+                    $(id)?.focus();
+                }
 
-                const date = $("res-date").value;
-
-                const originalTime =
-                    $("res-time").value;
-
-                const time = originalTime
-                    .match(/^\d{2}:\d{2}/)?.[0];
-
-                const guestText =
-                    $("res-guests").value;
-
-                const guestCount =
-                    parseInt(guestText, 10);
-
-                const zone = $("res-zone").value;
-
-                const notes = $("res-notes")
-                    .value.trim();
-
-                if (
-                    !name ||
-                    !contact ||
-                    !date ||
-                    !time ||
-                    !["21:00", "22:00", "23:00"].includes(time) ||
-                    zone !== "二樓包廂" ||
-                    !guestCount
-                ) {
-
-                    showToast(
-                        "請完整填寫席位預約資料。"
-                    );
-
+                if (!name) {
+                    invalidField("guest-name", "請填寫冒險者名號。");
                     return;
-
+                }
+                if (!contact) {
+                    invalidField("guest-contact", "請填寫莫古力信箱或 Discord 聯絡方式。");
+                    return;
+                }
+                if (!date) {
+                    invalidField("res-date", "請選擇造訪日期。");
+                    return;
+                }
+                if (!["21:00", "22:00", "23:00"].includes(time)) {
+                    invalidField("res-time", "預約時間無效，請重新選擇 21:00、22:00 或 23:00。");
+                    return;
+                }
+                if (![1, 2, 4, 8].includes(guestCount)) {
+                    invalidField("res-guests", "同行人數無效，請重新選擇人數。");
+                    return;
                 }
 
                 if (date < getToday()) {
@@ -1886,7 +1883,7 @@ const staffGrid = staffSection?.querySelector(".grid");
                         name: name,
                         contact: contact,
                         date: date,
-                        time: originalTime,
+                        time: time,
                         guests: guestText,
                         zone: zone,
                         notes: notes

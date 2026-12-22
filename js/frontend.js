@@ -39,7 +39,7 @@
     let orderSubmitting = false;
     let reservationSubmitting = false;
     let loginSubmitting = false;
-    let reservationPreorder = false;
+
 
     let publicChannel = null;
 
@@ -430,26 +430,6 @@
             place-items: center;
             font-size: 45px;
             color: #99723B;
-        }
-
-        .raven-preorder {
-            margin: 12px 0;
-            padding: 10px;
-            border: 1px solid #99723B;
-            background: rgba(239,226,198,.7);
-            font-size: 13px;
-            color: #452A1B;
-        }
-
-        .raven-preorder label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-        }
-
-        .raven-preorder input {
-            accent-color: #8B261D;
         }
 
         @media (max-width: 480px) {
@@ -967,7 +947,7 @@
 
             renderMenu();
             renderOrder();
-            updatePreorderSummary();
+
 
             if (cartChanged) {
 
@@ -1062,7 +1042,6 @@
 
             totalGilEl.textContent = "0 Gil";
 
-            updatePreorderSummary();
 
             return;
 
@@ -1136,7 +1115,6 @@
 
             });
 
-        updatePreorderSummary();
 
     };
 
@@ -1523,7 +1501,7 @@
             }
 
             orderCart = {};
-            reservationPreorder = false;
+
 
             renderOrder();
 
@@ -1787,140 +1765,6 @@ const staffGrid = staffSection?.querySelector(".grid");
 
 
     // ===================================================
-    // 席位預約與預點餐點
-    // ===================================================
-
-    function createPreorderOption() {
-
-        const notes = $("res-notes");
-
-        if (!notes) return;
-
-        const wrapper = document.createElement("div");
-
-        wrapper.className = "raven-preorder";
-
-        wrapper.innerHTML = `
-
-            <label>
-
-                <input
-                    type="checkbox"
-                    id="raven-reservation-preorder"
-                >
-
-                同時預點目前點餐筆記中的餐點
-
-            </label>
-
-            <div
-                id="raven-preorder-summary"
-                style="margin-top:8px;">
-            </div>
-
-        `;
-
-        notes.after(wrapper);
-
-        $("raven-reservation-preorder").onchange =
-            event => {
-
-                reservationPreorder =
-                    event.target.checked;
-
-                updatePreorderSummary();
-
-            };
-
-        updatePreorderSummary();
-
-    }
-
-    function updatePreorderSummary() {
-
-        const checkbox =
-            $("raven-reservation-preorder");
-
-        const summary =
-            $("raven-preorder-summary");
-
-        if (!checkbox || !summary) return;
-
-        const entries = Object.values(orderCart);
-
-        if (!entries.length) {
-
-            reservationPreorder = false;
-
-            checkbox.checked = false;
-            checkbox.disabled = true;
-
-            summary.textContent = "目前沒有預點餐點。";
-
-            return;
-
-        }
-
-        checkbox.disabled = false;
-
-        checkbox.checked = reservationPreorder;
-
-        summary.textContent = entries.map(
-
-            entry =>
-                entry.item.name + " ×" + entry.qty
-
-        ).join("、") + "（" +
-
-            formatGil(getCartTotal()) + "）";
-
-    }
-
-
-    // ===================================================
-    // 取代原本的帶入預約功能
-    // ===================================================
-
-    const reserveCartButton = $("send-to-reserve-btn");
-
-    if (reserveCartButton) {
-
-        reserveCartButton.addEventListener(
-
-            "click",
-
-            event => {
-
-                event.preventDefault();
-                event.stopImmediatePropagation();
-
-                reservationPreorder =
-                    getCartItems().length > 0;
-
-                updatePreorderSummary();
-
-                window.navigateTo("reserve");
-
-                showToast(
-
-                    reservationPreorder
-
-                        ? "餐點已帶入席位預約契書"
-
-                        : "請填寫席位預約契書"
-
-                );
-
-            },
-
-            true
-
-        );
-
-    }
-
-
-    // ===================================================
     // 正式席位預約
     // 攔截原有的前台模擬提交功能
     // ===================================================
@@ -1970,6 +1814,8 @@ const staffGrid = staffSection?.querySelector(".grid");
                     !contact ||
                     !date ||
                     !time ||
+                    !["21:00", "22:00", "23:00"].includes(time) ||
+                    zone !== "二樓包廂" ||
                     !guestCount
                 ) {
 
@@ -2007,46 +1853,6 @@ const staffGrid = staffSection?.querySelector(".grid");
 
                 try {
 
-                    if (reservationPreorder) {
-
-                        const before = JSON.stringify(
-                            getCartItems()
-                        );
-
-                        const totalBefore = getCartTotal();
-
-                        if (!await loadPublicMenu()) {
-
-                            throw new Error("無法確認預點餐點");
-
-                        }
-
-                        if (
-                            before !== JSON.stringify(getCartItems())
-                            ||
-                            totalBefore !== getCartTotal()
-                        ) {
-
-                            throw new Error(
-                                "預點餐點已更新，請重新確認"
-                            );
-
-                        }
-
-                    }
-
-                    const items = reservationPreorder
-                        ? getCartItems()
-                        : [];
-
-                    const preorderNames = reservationPreorder
-                        ? Object.values(orderCart)
-                            .map(entry =>
-                                entry.item.name +
-                                " ×" + entry.qty
-                            ).join("、")
-                        : "";
-
                     const result = await request(
 
                         publicDB.rpc("create_reservation", {
@@ -2058,7 +1864,7 @@ const staffGrid = staffSection?.querySelector(".grid");
                             p_guest_count: guestCount,
                             p_seat_area: zone,
                             p_notes: notes,
-                            p_items: items
+                            p_items: []
 
                         })
 
@@ -2083,20 +1889,10 @@ const staffGrid = staffSection?.querySelector(".grid");
                         time: originalTime,
                         guests: guestText,
                         zone: zone,
-                        notes: notes,
-                        preorderNames: preorderNames
+                        notes: notes
 
                     });
 
-                    if (items.length) {
-
-                        orderCart = {};
-
-                    }
-
-                    reservationPreorder = false;
-
-                    renderOrder();
 
                     showToast(
 
@@ -2175,14 +1971,6 @@ const staffGrid = staffSection?.querySelector(".grid");
 
         ];
 
-        if (data.preorderNames) {
-
-            details.push([
-                "預點餐點",
-                data.preorderNames
-            ]);
-
-        }
 
         if (data.notes) {
 
@@ -2334,7 +2122,7 @@ const staffGrid = staffSection?.querySelector(".grid");
         createLoginModal();
         createOrderButton();
         createOrderModal();
-        createPreorderOption();
+
 
         // 清除原本的靜態展示餐點，
         // 避免顯示後台已下架的項目。

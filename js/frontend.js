@@ -1665,6 +1665,15 @@ const staffGrid = staffSection?.querySelector(".grid");
 
                 ` : ""}
 
+                ${person.service_description?.trim() ? `
+
+                    <div class="mt-4 pt-3 border-t border-bronze/35 w-full">
+                        <h4 class="text-wax font-semibold tracking-wider text-sm mb-2">服務內容</h4>
+                        <p class="text-ink-light text-sm sm:text-base leading-relaxed whitespace-pre-wrap" style="overflow-wrap:anywhere">${E(person.service_description)}</p>
+                    </div>
+
+                ` : ""}
+
                 ${person.quote ? `
 
                     <div class="mt-5 pt-3 border-t border-bronze/35 w-full text-xs text-wax font-semibold tracking-wider">
@@ -1699,6 +1708,7 @@ const staffGrid = staffSection?.querySelector(".grid");
                         title,
                         en_title,
                         biography,
+                        service_description,
                         quote,
                         image_url,
                         image_position_x,

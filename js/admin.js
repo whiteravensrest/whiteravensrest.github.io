@@ -831,6 +831,17 @@ function renderReservations() {
                                 : ""
                         }
 
+                        ${
+                            isOwner() && r.status === "completed"
+                                ? `
+                                <button type="button"
+                                    class="button danger"
+                                    data-action="delete-reservation"
+                                    data-id="${E(r.id)}"
+                                ><i class="fa-solid fa-trash"></i> 刪除紀錄</button>`
+                                : ""
+                        }
+
                     </div>
 
                 </article>
@@ -2048,6 +2059,25 @@ document.addEventListener(
                 );
 
                 showToast("預約狀態已更新");
+                await loadData();
+            }
+
+            if (action === "delete-reservation") {
+                if (!isOwner()) throw new Error("僅店長可刪除預約紀錄");
+                const reservation = state.reservations.find(r => r.id === id);
+                if (!reservation || reservation.status !== "completed") {
+                    throw new Error("僅可刪除已完成的預約");
+                }
+                if (!confirm("確定永久刪除此筆已完成的預約紀錄？此操作無法復原。")) return;
+
+                await queryResult(
+                    db.rpc("raven_delete_completed_reservation", {
+                        p_reservation_id: id
+                    })
+                );
+                state.reservations = state.reservations.filter(r => r.id !== id);
+                renderReservations();
+                showToast("預約紀錄已刪除");
                 await loadData();
             }
 

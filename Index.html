@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>白鴉之憩 | The White Raven's Rest — 奧汀伺服器 · 海霧村 10區 7號</title>
+    <!-- 引入 Google Fonts：古典襯線體 Noto Serif TC 與中世紀手抄本標題體 Cinzel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <!-- 引入 Font Awesome 6 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'Georgia', 'serif'],
+                        display: ['"Cinzel"', '"Noto Serif TC"', 'serif'],
+                    },
+                    colors: {
+                        parchment: {
+                            light: '#EFE2C6',
+                            DEFAULT: '#DFC79B',
+                            dark: '#C5A56F',
+                            aged: '#A8844A',
+                        },
+                        ink: {
+                            DEFAULT: '#21130B',
+                            light: '#452A1B',
+                            muted: '#694932',
+                        },
+                        wax: {
+                            DEFAULT: '#8B261D',
+                            dark: '#5C150E',
+                        },
+                        bronze: {
+                            DEFAULT: '#99723B',
+                            light: '#C49A5B',
+                            dark: '#63461E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ==================== 陳舊煙燻古羊皮紙基底與手抄本工藝樣式 ==================== */
+        body {
+            background-color: #DFC79B;
+            background-image:
+                radial-gradient(ellipse at 20% 15%, rgba(122, 82, 34, 0.24) 0%, transparent 45%),
+                radial-gradient(ellipse at 82% 78%, rgba(92, 54, 18, 0.28) 0%, transparent 50%),
+                radial-gradient(circle at center, rgba(244, 232, 206, 0.42) 0%, rgba(176, 138, 78, 0.76) 100%);
+            color: #21130B;
+            font-family: 'Noto Serif TC', serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 粗纖維古羊皮紙噪點層 (SVG feTurbulence) */
+        .parchment-noise {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.5;
+            mix-blend-mode: multiply;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='agedPaperFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.35 0 0 0 0.25  0 0.28 0 0 0.18  0 0 0.18 0 0.08  0 0 0 0.65 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23agedPaperFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* 四周深層煙燻暗角與邊緣歲月焦痕 */
+        .parchment-vignette {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            box-shadow:
+                inset 0 0 100px rgba(54, 28, 9, 0.62),
+                inset 0 0 230px rgba(80, 46, 16, 0.36);
+        }
+
+        /* ==================== 開門前完全隔離酒館內頁 ==================== */
+        .tavern-interior-shell {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+        }
+        body.tavern-entered .tavern-interior-shell {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        /* 古籍卷軸卡片質感 */
+        .manuscript-card {
+            background: linear-gradient(155deg, rgba(242, 230, 204, 0.94) 0%, rgba(223, 198, 152, 0.92) 55%, rgba(203, 173, 122, 0.94) 100%);
+            border: 1px solid #8A6430;
+            box-shadow:
+                0 12px 32px -6px rgba(33, 19, 11, 0.36),
+                inset 0 0 42px rgba(138, 100, 48, 0.28),
+                inset 0 0 6px rgba(58, 32, 11, 0.26);
+            position: relative;
+        }
+
+        /* 古紙水漬/茶漬裝飾圓痕 */
+        .aged-stain {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            background: radial-gradient(circle, rgba(128, 84, 34, 0.09) 55%, rgba(112, 70, 24, 0.20) 68%, transparent 74%);
+            filter: blur(1px);
+        }
+
+        /* 雙層古銅花邊框 */
+        .double-ornate-border {
+            position: relative;
+        }
+        .double-ornate-border::after {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(130, 94, 43, 0.68);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        /* 四角黃銅裝飾鉚釘 */
+        .brass-rivet {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #E0B973, #735022);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+            position: absolute;
+            z-index: 5;
+        }
+
+        /* 中世紀手抄本首字下沉 (Drop Cap) */
+        .drop-cap::first-letter {
+            float: left;
+            font-size: 3.6rem;
+            line-height: 0.85;
+            padding-top: 4px;
+            padding-right: 12px;
+            padding-bottom: 2px;
+            color: #8B261D;
+            font-weight: 900;
+            text-shadow: 1px 2px 0px rgba(138, 100, 48, 0.45);
+        }
+
+        /* FF14 遊戲道具欄圖示框 */
+        .ff14-item-slot {
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            border: 2px solid #B58B47;
+            box-shadow:
+                inset 0 2px 6px rgba(255, 255, 255, 0.35),
+                inset 0 -4px 8px rgba(0, 0, 0, 0.6),
+                0 3px 6px rgba(33, 19, 11, 0.35);
+            position: relative;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        .ff14-item-slot::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 45%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+        }
+
+        /* 赤紅火漆印章質感與微光 */
+        .wax-seal {
+            background: radial-gradient(circle at 35% 30%, #C23E32 0%, #8B261D 58%, #4F100A 100%);
+            box-shadow:
+                0 6px 18px rgba(45, 10, 6, 0.6),
+                0 0 18px rgba(179, 56, 44, 0.35),
+                inset 0 2px 4px rgba(255, 215, 205, 0.42),
+                inset 0 -3px 6px rgba(35, 5, 2, 0.68);
+            border-radius: 52% 48% 50% 50% / 48% 52% 48% 52%;
+        }
+
+        /* 蓋章動畫 */
+        @keyframes stampSlam {
+            0% {
+                transform: scale(2.4) rotate(-18deg);
+                opacity: 0;
+            }
+            65% {
+                transform: scale(0.92) rotate(4deg);
+                opacity: 1;
+            }
+            82% {
+                transform: scale(1.04) rotate(-2deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+        .animate-stamp {
+            animation: stampSlam 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* 分頁切換羊皮紙展開淡入動畫 */
+        @keyframes pageUnroll {
+            0% {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .page-view {
+            display: none;
+        }
+        .page-view.active-page {
+            display: block;
+            animation: pageUnroll 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* 右上角展開卷宗抽屜 */
+        .grimoire-drawer {
+            background: linear-gradient(160deg, #E6D2AB 0%, #CFAF78 55%, #B89458 100%);
+            box-shadow:
+                -12px 0 38px rgba(20, 10, 4, 0.65),
+                inset 0 0 45px rgba(112, 74, 28, 0.35);
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* 捲軸條美化 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #D1B684;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7D5929;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B261D;
+        }
+
+        /* ==================== 浮動中世紀黃銅羊皮紙留聲機控制列 ==================== */
+        .bard-music-widget {
+            background: linear-gradient(155deg, rgba(242, 230, 204, 0.96) 0%, rgba(218, 190, 140, 0.96) 65%, rgba(194, 161, 108, 0.96) 100%);
+            border: 1.5px solid #8A6430;
+            box-shadow:
+                0 10px 26px rgba(33, 19, 11, 0.42),
+                inset 0 0 18px rgba(138, 100, 48, 0.24);
+        }
+
+        .bard-volume-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(69, 42, 27, 0.25);
+            outline: none;
+            cursor: pointer;
+        }
+        .bard-volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #D95346, #8B261D);
+            border: 1.5px solid #EFE2C6;
+            box-shadow: 0 1px 4px rgba(33, 19, 11, 0.5);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        .bard-volume-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        .bard-volume-slider::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #D95346, #8B261D);
+            border: 1.5px solid #EFE2C6;
+            box-shadow: 0 1px 4px rgba(33, 19, 11, 0.5);
+            cursor: pointer;
+        }
+
+        /* ==================== 全螢幕橡木雙扇門與獨立前景門牌 ==================== */
+        #tavern-door-entrance {
+            z-index: 9999;
+            background-color: #120803;
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s ease;
+        }
+        #tavern-door-entrance.door-dismissed {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .stone-arch-frame {
+            background:
+                radial-gradient(circle at 50% 0%, rgba(196, 154, 91, 0.14) 0%, transparent 60%),
+                linear-gradient(180deg, #21150E 0%, #140B06 55%, #0B0503 100%);
+            box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.94);
+        }
+
+        .doorway-shell {
+            background-color: #1A0B04;
+            box-shadow:
+                0 0 0 8px #2B1609,
+                0 0 0 11px #7D5929,
+                0 28px 80px rgba(0, 0, 0, 0.95);
+        }
+
+        .doors-3d-stage {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            perspective: 2200px;
+            perspective-origin: 50% 50%;
+            overflow: hidden;
+        }
+
+        .hearth-glow-backdrop {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                radial-gradient(circle at 50% 46%, rgba(255, 206, 112, 0.62) 0%, rgba(194, 102, 28, 0.48) 36%, rgba(34, 15, 5, 0.98) 78%),
+                linear-gradient(180deg, #331708 0%, #57280D 50%, #1F0D04 100%);
+        }
+
+        .oak-door-leaf {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50%;
+            z-index: 10;
+            background-color: #2B1407;
+            background-image:
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(12, 5, 2, 0.72) 0px,
+                    rgba(12, 5, 2, 0.72) 2px,
+                    rgba(122, 72, 30, 0.14) 3px,
+                    rgba(44, 20, 8, 0.42) 32px,
+                    rgba(92, 52, 22, 0.12) 62px
+                ),
+                linear-gradient(180deg, #47250E 0%, #321808 50%, #1F0E04 100%);
+            box-shadow:
+                inset 0 0 60px rgba(8, 3, 1, 0.88),
+                inset 0 1px 3px rgba(224, 178, 110, 0.2);
+            transition: transform 1.45s cubic-bezier(0.25, 0.88, 0.32, 1);
+            backface-visibility: hidden;
+        }
+
+        .oak-door-left {
+            left: 0;
+            transform-origin: 0% 50%;
+            transform: rotateY(0deg);
+            border-right: 1px solid #0B0401;
+        }
+        .oak-door-right {
+            right: 0;
+            transform-origin: 100% 50%;
+            transform: rotateY(0deg);
+            border-left: 1px solid #0B0401;
+        }
+
+        #tavern-door-entrance.doors-opening .oak-door-left {
+            transform: rotateY(-106deg);
+        }
+        #tavern-door-entrance.doors-opening .oak-door-right {
+            transform: rotateY(106deg);
+        }
+
+        .door-center-seam {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            z-index: 15;
+            background: linear-gradient(180deg, rgba(245, 192, 98, 0.2) 0%, rgba(255, 214, 130, 0.62) 50%, rgba(245, 192, 98, 0.2) 100%);
+            box-shadow: 0 0 10px rgba(255, 198, 98, 0.4);
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        #tavern-door-entrance.doors-opening .door-center-seam {
+            opacity: 0;
+        }
+
+        .iron-strap {
+            background: linear-gradient(180deg, #3A3530 0%, #201C19 55%, #110F0D 100%);
+            box-shadow:
+                0 3px 8px rgba(0, 0, 0, 0.65),
+                inset 0 1px 1px rgba(214, 184, 134, 0.25);
+        }
+
+        .signboard-foreground-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 40;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            pointer-events: none;
+            transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.28, 0.84, 0.42, 1);
+        }
+        #tavern-door-entrance.doors-opening .signboard-foreground-layer {
+            opacity: 0;
+            transform: scale(0.93) translateY(-12px);
+            pointer-events: none;
+        }
+
+        .tavern-wood-plaque {
+            background: radial-gradient(circle at 50% 35%, #3E210D 0%, #261205 70%, #190B02 100%);
+            box-shadow:
+                0 22px 50px rgba(0, 0, 0, 0.92),
+                0 0 0 1px rgba(245, 196, 114, 0.25),
+                inset 0 0 26px rgba(8, 3, 1, 0.85),
+                inset 0 1px 2px rgba(235, 192, 124, 0.38);
+            transition: transform 0.28s ease, box-shadow 0.28s ease;
+        }
+        .tavern-wood-plaque:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 26px 56px rgba(0, 0, 0, 0.95),
+                0 0 24px rgba(230, 173, 82, 0.26),
+                inset 0 0 26px rgba(8, 3, 1, 0.85),
+                inset 0 1px 2px rgba(245, 208, 145, 0.5);
+        }
+
+        @keyframes subtlePromptPulse {
+            0%, 100% { opacity: 0.85; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-2px); }
+        }
+        .door-prompt-hint {
+            animation: subtlePromptPulse 2.8s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen overflow-hidden selection:bg-wax selection:text-parchment-light">
+
+    <!-- 羊皮紙粗纖維噪點與煙燻暗角背景層 -->
+    <div class="parchment-noise"></div>
+    <div class="parchment-vignette"></div>
+
+    <!-- ==================== 開頭全螢幕端正對稱橡木雙扇門與獨立前景門牌 ==================== -->
+    <div id="tavern-door-entrance" role="dialog" aria-modal="true" aria-label="白鴉之憩酒館大門"
+        class="stone-arch-frame fixed inset-0 flex items-center justify-center p-2.5 sm:p-5 md:p-7 overflow-hidden select-none">
+
+        <div class="doorway-shell relative w-full h-full max-w-5xl rounded-t-2xl sm:rounded-t-3xl overflow-hidden">
+
+            <div class="doors-3d-stage">
+                <div class="hearth-glow-backdrop flex flex-col items-center justify-center text-center px-6 pointer-events-none">
+                    <div class="w-56 h-56 rounded-full bg-amber-400/25 blur-3xl mb-4"></div>
+                    <p class="font-display text-xs sm:text-sm tracking-[0.35em] text-amber-200/90 uppercase mb-2">
+                        Welcome to The White Raven's Rest
+                    </p>
+                    <p class="text-xl sm:text-3xl font-bold text-parchment-light tracking-[0.22em] drop-shadow">
+                        爐火正暖，恭迎旅人歸來
+                    </p>
+                </div>
+
+                <div id="oak-door-left" onclick="triggerTavernDoorOpen()" title="點擊木門推開進入酒館"
+                    class="oak-door-leaf oak-door-left cursor-pointer flex items-center justify-center">
+                    <div class="iron-strap absolute top-[11%] left-0 right-2 h-3 sm:h-3.5 border-y border-amber-600/35 flex items-center justify-around px-4 sm:px-8 pointer-events-none">
+                        <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500/75"></span>
+                        <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500/75"></span>
+                        <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500/75"></span>
+                    </div>
+                    <div class="iron-strap absolute bottom-[11%] left-0 right-2 h-3 sm:h-3.5 border-y border-amber-600/35 flex items-center justify-around px-4 sm:px-8 pointer-events-none">
+                        <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500/75"></span>
+                        <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500/75"></span>
+                        <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500/75"></span>
+                    </div>
+                    <div class="w-[78%] h-[68%] border border-amber-950/90 rounded-sm bg-black/20 flex flex-col justify-between p-3 sm:p-5 pointer-events-none">
+                        <div class="h-[48%] border border-amber-700/25 rounded-sm"></div>
+                        <div class="h-[48%] border border-amber-700/25 rounded-sm"></div>
+                    </div>
+                    <div class="hidden sm:flex flex-col items-center absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none opacity-90">
+                        <div class="w-4 h-4 rounded-full bg-gradient-to-b from-amber-400 to-amber-800 border border-amber-200/60 shadow"></div>
+                        <div class="w-8 h-8 -mt-1 rounded-full border-[3px] border-amber-500/85 shadow-lg"></div>
+                    </div>
+                </div>
+
+                <div class="door-center-seam"></div>
+
+                <div id="oak-door-right" onclick="triggerTavernDoorOpen()" title="點擊木門推開進入酒館"
+                    class="oak-door-leaf oak-door-right cursor-pointer flex items-center justify-center">
+                    <div class="iron-strap absolute top-[11%] left-2 right-0 h-3 sm:h-3.5 border-y border-amber-600/35 flex items-center justify-around px-4 sm:px-8 pointer-events-none">
+                        <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500/75"></span>
+                        <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500/75"></span>
+                        <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500/75"></span>
+                    </div>
+                    <div class="iron-strap absolute bottom-[11%] left-2 right-0 h-3 sm:h-3.5 border-y border-amber-600/35 flex items-center justify-around px-4 sm:px-8 pointer-events-none">
+                        <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500/75"></span>
+                        <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500/75"></span>
+                        <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500/75"></span>
+                    </div>
+                    <div class="hidden sm:flex flex-col items-center absolute left-5 top-1/2 -translate-y-1/2 pointer-events-none opacity-90">
+                        <div class="w-4 h-4 rounded-full bg-gradient-to-b from-amber-400 to-amber-800 border border-amber-200/60 shadow"></div>
+                        <div class="w-8 h-8 -mt-1 rounded-full border-[3px] border-amber-500/85 shadow-lg"></div>
+                    </div>
+                    <div class="w-[78%] h-[68%] border border-amber-950/90 rounded-sm bg-black/20 flex flex-col justify-between p-3 sm:p-5 pointer-events-none">
+                        <div class="h-[48%] border border-amber-700/25 rounded-sm"></div>
+                        <div class="h-[48%] border border-amber-700/25 rounded-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="signboard-foreground-layer">
+                <button type="button" id="tavern-hanging-signboard" onclick="triggerTavernDoorOpen()"
+                    aria-label="白鴉之憩門牌，點擊木門或門牌推開進入酒館"
+                    class="pointer-events-auto cursor-pointer group flex flex-col items-center focus:outline-none w-full max-w-[310px] sm:max-w-[360px]">
+
+                    <div class="w-52 sm:w-64 flex flex-col items-center">
+                        <div class="w-full h-3 rounded-full bg-gradient-to-b from-stone-500 via-stone-800 to-stone-950 border border-amber-500/55 shadow-md flex items-center justify-between px-3">
+                            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-300 border border-stone-900"></span>
+                            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        </div>
+                        <div class="w-36 sm:w-44 flex justify-between px-2">
+                            <div class="w-1.5 h-4 bg-gradient-to-b from-stone-400 to-amber-500/80 rounded-b-sm shadow"></div>
+                            <div class="w-1.5 h-4 bg-gradient-to-b from-stone-400 to-amber-500/80 rounded-b-sm shadow"></div>
+                        </div>
+                    </div>
+
+                    <div class="tavern-wood-plaque w-full rounded-xl border-2 border-amber-500/85 p-1.5">
+                        <div class="rounded-lg border border-amber-400/50 px-5 py-5 sm:px-7 sm:py-6 flex flex-col items-center relative">
+                            <span class="w-2 h-2 rounded-full bg-amber-400/90 shadow absolute top-2.5 left-2.5"></span>
+                            <span class="w-2 h-2 rounded-full bg-amber-400/90 shadow absolute top-2.5 right-2.5"></span>
+                            <span class="w-2 h-2 rounded-full bg-amber-400/90 shadow absolute bottom-2.5 left-2.5"></span>
+                            <span class="w-2 h-2 rounded-full bg-amber-400/90 shadow absolute bottom-2.5 right-2.5"></span>
+
+                            <!-- 門牌中央主徽章（直接使用 final.png 原圖） -->
+                            <div class="w-36 h-36 sm:w-44 sm:h-44 flex items-center justify-center drop-shadow-[0_6px_14px_rgba(0,0,0,0.85)]">
+                                <img src="./final.png" alt="白鴉之憩門牌徽章" class="w-full h-full object-contain" />
+                            </div>
+
+                            <span class="mt-2 text-2xl sm:text-3xl font-black tracking-[0.22em] text-parchment-light drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] group-hover:text-amber-200 transition-colors">
+                                白鴉之憩
+                            </span>
+                            <span class="mt-0.5 font-display text-[10px] sm:text-xs tracking-[0.24em] text-amber-200/85 uppercase">
+                                The White Raven's Rest
+                            </span>
+                            <div class="w-36 h-[1px] bg-gradient-to-r from-transparent via-amber-400/65 to-transparent my-2"></div>
+                            <span class="text-[11px] sm:text-xs tracking-[0.18em] text-amber-300/95 font-semibold">
+                                奧汀伺服器 · 海霧村 10區 7號
+                            </span>
+                        </div>
+                    </div>
+                </button>
+
+                <p class="door-prompt-hint mt-5 px-4 py-1.5 rounded-full bg-black/80 border border-amber-500/50 text-xs sm:text-sm text-amber-100 tracking-[0.22em] shadow-lg">
+                    點擊木門或門牌推開進入酒館
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 頂部浮動雙翼導覽（開門前完全隱藏，開門後顯現） ==================== -->
+    <header class="tavern-interior-shell fixed top-0 left-0 right-0 z-30 pointer-events-none px-4 sm:px-6 lg:px-8 pt-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <!-- 左上角：返回酒館封面徽記（直接使用 final.png 原圖） -->
+            <button type="button" onclick="navigateTo('cover')" class="pointer-events-auto flex items-center gap-3 px-3.5 py-2 rounded-lg bg-parchment/95 backdrop-blur-md border border-bronze/80 shadow-md hover:border-wax transition-all group text-left">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-bronze bg-ink flex items-center justify-center shadow-inner group-hover:border-wax transition-colors shrink-0 p-1 overflow-hidden">
+                    <img src="./final.png" alt="白鴉之憩徽章" class="w-full h-full object-contain" />
+                </div>
+                <div class="hidden sm:block">
+                    <span class="block text-base sm:text-lg font-bold tracking-widest text-ink group-hover:text-wax transition-colors leading-tight">白鴉之憩</span>
+                    <span class="block text-[10px] font-display tracking-[0.2em] text-ink-muted uppercase">The White Raven's Rest</span>
+                </div>
+            </button>
+
+            <!-- 右上角：展開卷宗目錄按鈕 -->
+            <div class="pointer-events-auto flex items-center gap-2.5">
+                <button type="button" id="quick-order-pill" onclick="navigateTo('menu')" class="hidden items-center gap-1.5 px-3 py-2 rounded-lg bg-wax/95 text-parchment-light border border-bronze-light shadow-md text-xs font-bold tracking-wider hover:bg-wax-dark transition-all">
+                    <i class="fa-solid fa-scroll text-bronze-light"></i>
+                    <span>筆記 <span id="quick-order-count">0</span> 項</span>
+                </button>
+
+                <button type="button" id="open-drawer-btn" aria-label="展開卷宗目錄" aria-expanded="false"
+                    class="flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-gradient-to-b from-parchment-light to-parchment-dark border-2 border-bronze hover:border-wax text-ink shadow-lg hover:shadow-xl transition-all group">
+                    <i class="fa-solid fa-compass text-wax text-base sm:text-lg group-hover:rotate-45 transition-transform duration-300"></i>
+                    <span class="font-bold tracking-widest text-sm sm:text-base">卷宗目錄</span>
+                    <span id="current-page-tag" class="hidden md:inline-block px-2 py-0.5 rounded bg-ink/10 text-[11px] font-semibold text-ink-light border border-bronze/40">
+                        Ⅰ. 酒館封面
+                    </span>
+                    <i class="fa-solid fa-bars-staggered text-xs text-bronze-dark ml-0.5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 右上角展開之「古羊皮紙卷宗目錄」側邊抽屜 ==================== -->
+    <div id="drawer-backdrop" class="fixed inset-0 z-40 bg-ink/65 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+    <aside id="grimoire-drawer" aria-hidden="true" class="grimoire-drawer fixed top-0 right-0 bottom-0 z-50 w-80 sm:w-96 border-l-2 border-bronze translate-x-full flex flex-col justify-between p-6 sm:p-8 overflow-y-auto">
+        <span class="brass-rivet top-3 left-3"></span>
+        <span class="brass-rivet top-3 right-3"></span>
+        <span class="brass-rivet bottom-3 left-3"></span>
+        <span class="brass-rivet bottom-3 right-3"></span>
+
+        <div>
+            <div class="flex items-center justify-between border-b-2 border-bronze/65 pb-4 mb-6">
+                <div>
+                    <span class="font-display text-[10px] tracking-[0.28em] text-wax uppercase font-bold block">Tavern Grimoire</span>
+                    <h2 class="text-xl sm:text-2xl font-black text-ink tracking-widest">酒館卷宗目錄</h2>
+                </div>
+                <button type="button" id="close-drawer-btn" aria-label="收起卷宗目錄"
+                    class="w-10 h-10 rounded-full border border-bronze bg-parchment-light/85 text-ink hover:bg-wax hover:text-parchment-light hover:border-wax flex items-center justify-center transition-colors shadow">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <nav class="space-y-3" aria-label="酒館分頁導覽">
+                <button type="button" data-nav="cover" class="drawer-nav-item w-full text-left px-4 py-3.5 rounded-lg border transition-all flex items-center justify-between group">
+                    <div class="flex items-center gap-3">
+                        <span class="nav-num font-display font-bold text-sm w-6">Ⅰ.</span>
+                        <div>
+                            <span class="block font-bold text-base tracking-widest">酒館封面</span>
+                            <span class="block text-[11px] font-display tracking-wider opacity-75">The White Raven's Crest</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-feather-pointed nav-indicator text-xs transition-transform group-hover:translate-x-0.5"></i>
+                </button>
+
+                <button type="button" data-nav="menu" class="drawer-nav-item w-full text-left px-4 py-3.5 rounded-lg border transition-all flex items-center justify-between group">
+                    <div class="flex items-center gap-3">
+                        <span class="nav-num font-display font-bold text-sm w-6">Ⅱ.</span>
+                        <div>
+                            <span class="block font-bold text-base tracking-widest">珍饈酒單</span>
+                            <span class="block text-[11px] font-display tracking-wider opacity-75">FFXIV Culinarian & Cellar</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-utensils nav-indicator text-xs transition-transform group-hover:translate-x-0.5"></i>
+                </button>
+
+                <button type="button" data-nav="staff" class="drawer-nav-item w-full text-left px-4 py-3.5 rounded-lg border transition-all flex items-center justify-between group">
+                    <div class="flex items-center gap-3">
+                        <span class="nav-num font-display font-bold text-sm w-6">Ⅲ.</span>
+                        <div>
+                            <span class="block font-bold text-base tracking-widest">駐館人員</span>
+                            <span class="block text-[11px] font-display tracking-wider opacity-75">Keepers of the Hearth</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-users nav-indicator text-xs transition-transform group-hover:translate-x-0.5"></i>
+                </button>
+
+                <button type="button" data-nav="reserve" class="drawer-nav-item w-full text-left px-4 py-3.5 rounded-lg border transition-all flex items-center justify-between group">
+                    <div class="flex items-center gap-3">
+                        <span class="nav-num font-display font-bold text-sm w-6">Ⅳ.</span>
+                        <div>
+                            <span class="block font-bold text-base tracking-widest">席位預約</span>
+                            <span class="block text-[11px] font-display tracking-wider opacity-75">Parchment of Passage</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-stamp nav-indicator text-xs transition-transform group-hover:translate-x-0.5"></i>
+                </button>
+            </nav>
+
+            <div class="mt-5 pt-4 border-t border-bronze/45">
+                <button type="button" onclick="replayTavernDoorEntrance()"
+                    class="w-full px-4 py-2.5 rounded-lg border border-bronze bg-parchment-light/75 hover:bg-wax hover:text-parchment-light hover:border-wax text-ink text-xs sm:text-sm font-bold tracking-widest transition-all flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-door-open"></i>
+                    <span>重播推門進場特效</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-bronze/55 text-xs text-ink-light space-y-1.5">
+            <p class="font-bold text-ink flex items-center gap-1.5">
+                <i class="fa-solid fa-location-dot text-wax"></i>
+                <span>奧汀伺服器 · 海霧村 10區 7號</span>
+            </p>
+            <p class="flex items-center gap-1.5">
+                <i class="fa-solid fa-fire-flame-curved text-bronze-dark"></i>
+                <span>爐火點亮時辰：每逢星夜 21:00 至 24:00</span>
+            </p>
+            <p class="text-ink-muted">Odin · Mist Ward 10, Plot 7</p>
+        </div>
+    </aside>
+
+    <!-- ==================== 獨立分頁主容器（開門前完全隱藏，開門後顯現） ==================== -->
+    <main class="tavern-interior-shell min-h-screen pt-16 sm:pt-20 pb-8 relative z-10">
+
+        <!-- ==================== 分頁 Ⅰ：酒館封面 (Cover Page) ==================== -->
+        <section id="page-cover" data-page="cover" class="page-view active-page px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto min-h-[calc(100vh-6rem)] flex items-center justify-center py-2">
+                <div class="w-full manuscript-card double-ornate-border rounded-lg px-6 py-7 sm:px-10 sm:py-8 md:px-14 md:py-9 text-center relative overflow-hidden">
+                    <span class="brass-rivet top-2.5 left-2.5"></span>
+                    <span class="brass-rivet top-2.5 right-2.5"></span>
+                    <span class="brass-rivet bottom-2.5 left-2.5"></span>
+                    <span class="brass-rivet bottom-2.5 right-2.5"></span>
+
+                    <div class="aged-stain w-48 h-48 -top-12 -right-12"></div>
+                    <div class="aged-stain w-36 h-36 bottom-6 left-10"></div>
+
+                    <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-parchment-light/90 border border-bronze/80 text-xs sm:text-sm font-bold tracking-[0.2em] text-wax shadow-sm mb-3.5 sm:mb-4">
+                        <i class="fa-solid fa-compass"></i>
+                        <span>奧汀伺服器 · 海霧村 10區 7號</span>
+                    </div>
+
+                    <!-- 中央主家徽（直接使用 final.png 原圖） -->
+                    <div class="mx-auto w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 mb-3.5 sm:mb-4 rounded-full p-1.5 sm:p-2 bg-gradient-to-b from-bronze-light via-bronze to-bronze-dark shadow-xl flex items-center justify-center">
+                        <div class="w-full h-full rounded-full bg-gradient-to-b from-[#3A190E] via-[#281108] to-[#170904] border border-amber-300/60 flex items-center justify-center p-1.5 sm:p-2 shadow-inner overflow-hidden">
+                            <img src="./final.png" alt="白鴉之憩主徽章" class="w-full h-full object-contain" />
+                        </div>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-[0.15em] text-ink mb-1.5 drop-shadow-sm">
+                        白鴉之憩
+                    </h1>
+                    <p class="font-display text-xs sm:text-base tracking-[0.28em] text-bronze-dark uppercase mb-3.5">
+                        The White Raven's Rest
+                    </p>
+
+                    <div class="flex items-center justify-center gap-3 my-3.5 max-w-md mx-auto">
+                        <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-bronze"></span>
+                        <span class="text-wax text-xs sm:text-sm">❖</span>
+                        <span class="w-2 h-2 rotate-45 border border-bronze"></span>
+                        <span class="text-wax text-xs sm:text-sm">❖</span>
+                        <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-bronze"></span>
+                    </div>
+
+                    <h2 class="text-base sm:text-xl md:text-2xl font-semibold text-wax tracking-wider mb-3.5">
+                        「海風拂過高地，爐火與麥酒永不熄滅」
+                    </h2>
+
+                    <p class="max-w-2xl mx-auto text-ink-light text-sm sm:text-base leading-relaxed mb-6 font-normal">
+                        坐落於奧汀伺服器海霧村10區7號臨海高地的「白鴉之憩」，面向遼闊的無盡之海，是一處供旅人與水手歇腳的避風港。<br><br>
+                        酒館主人來自遙遠的西方大陸，乘船來到艾歐澤亞後，定居此處並建造了這間酒館，並以故鄉的守護獸——白色渡鴉作為酒館招牌，期望將故鄉的祝福帶到這片海岸，讓白鴉成為旅人與出海水手的守望者，為每一位遠行之人提供一處安心歇息的所在。
+                    </p>
+                    <p class="text-sm font-semibold text-ink-light mb-6">營業時間：每逢星夜 21:00 至 24:00</p>
+
+                    <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4">
+                        <button type="button" onclick="navigateTo('menu')" class="w-full sm:w-auto px-6 py-3 rounded bg-wax text-parchment-light font-bold text-sm sm:text-base tracking-widest border border-bronze-light shadow-md hover:bg-wax-dark hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-scroll text-bronze-light"></i>
+                            <span>翻閱珍饈酒單</span>
+                        </button>
+                        <button type="button" onclick="navigateTo('reserve')" class="w-full sm:w-auto px-6 py-3 rounded bg-parchment-light text-ink font-bold text-sm sm:text-base tracking-widest border-2 border-bronze hover:border-wax hover:text-wax hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 shadow-sm">
+                            <i class="fa-solid fa-feather-pointed text-wax"></i>
+                            <span>預訂二樓包廂</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 分頁 Ⅱ：艾歐澤亞珍饈酒單 (Menu Page) ==================== -->
+        <section id="page-menu" data-page="menu" class="page-view py-4 sm:py-8 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="font-display text-xs tracking-[0.3em] text-bronze-dark uppercase block mb-2">Eorzean Culinarian & Cellar · 卷宗 Ⅱ</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-ink tracking-widest">艾歐澤亞珍饈酒單</h2>
+                    <p class="text-ink-muted text-sm sm:text-base mt-2">全品項皆為烹調師 HQ 匠心手作 · 點擊「加入筆記」可抄錄至右側《侍者點餐筆記》</p>
+                    <div class="flex items-center justify-center gap-2 mt-3">
+                        <span class="w-16 h-[1px] bg-bronze"></span>
+                        <span class="text-wax text-xs">◆</span>
+                        <span class="w-16 h-[1px] bg-bronze"></span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" role="tablist">
+                    <button type="button" data-category="all" class="menu-tab active px-5 py-2.5 rounded text-sm sm:text-base font-bold tracking-wider transition-all border border-bronze bg-wax text-parchment-light shadow">
+                        <i class="fa-solid fa-book-open mr-1.5 text-xs"></i>全部酒單
+                    </button>
+                    <button type="button" data-category="food" class="menu-tab px-5 py-2.5 rounded text-sm sm:text-base font-bold tracking-wider transition-all border border-bronze/75 bg-parchment-light/85 text-ink hover:border-wax hover:text-wax">
+                        <i class="fa-solid fa-utensils mr-1.5 text-xs"></i>爐火餐點 (食物類)
+                    </button>
+                    <button type="button" data-category="drinks" class="menu-tab px-5 py-2.5 rounded text-sm sm:text-base font-bold tracking-wider transition-all border border-bronze/75 bg-parchment-light/85 text-ink hover:border-wax hover:text-wax">
+                        <i class="fa-solid fa-wine-glass mr-1.5 text-xs"></i>酒窖佳釀 (飲品與酒類)
+                    </button>
+                    <button type="button" data-category="sets" class="menu-tab px-5 py-2.5 rounded text-sm sm:text-base font-bold tracking-wider transition-all border border-bronze/75 bg-parchment-light/85 text-ink hover:border-wax hover:text-wax">
+                        <i class="fa-solid fa-crown mr-1.5 text-xs"></i>冒險者盛宴 (套餐類)
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-8 manuscript-card double-ornate-border rounded-lg p-6 sm:p-10 relative overflow-hidden">
+                        <span class="brass-rivet top-2.5 left-2.5"></span>
+                        <span class="brass-rivet top-2.5 right-2.5"></span>
+                        <span class="brass-rivet bottom-2.5 left-2.5"></span>
+                        <span class="brass-rivet bottom-2.5 right-2.5"></span>
+                        <div class="aged-stain w-40 h-40 top-10 right-6"></div>
+
+                        <div class="flex justify-between items-center border-b border-bronze/55 pb-3 mb-7 text-xs sm:text-sm text-ink-muted tracking-widest">
+                            <span class="flex items-center gap-1.5">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                                    <circle cx="12" cy="12" r="10" fill="#D49B35" stroke="#6E4713" stroke-width="1.5"/>
+                                    <text x="12" y="16" text-anchor="middle" font-size="11" font-weight="bold" fill="#3B2306" font-family="serif">G</text>
+                                </svg>
+                                通行貨幣：艾歐澤亞金幣 (Gil)
+                            </span>
+                            <span id="menu-count-label">共 14 道珍饈</span>
+                        </div>
+
+                        <div id="menu-items-container" class="space-y-9"></div>
+                    </div>
+
+                    <aside class="lg:col-span-4 lg:sticky lg:top-24">
+                        <div class="manuscript-card rounded-lg p-6 border-2 border-bronze shadow-xl relative">
+                            <div class="w-4 h-4 rounded-full bg-wax border border-bronze-light shadow mx-auto -mt-8 mb-3"></div>
+
+                            <div class="text-center border-b border-bronze/55 pb-3 mb-4">
+                                <span class="font-display text-[11px] tracking-[0.25em] text-bronze-dark uppercase">Order Scroll</span>
+                                <h3 class="text-xl font-bold text-ink tracking-wider">侍者點餐筆記</h3>
+                            </div>
+
+                            <div id="order-list" class="space-y-3 min-h-[140px] max-h-[310px] overflow-y-auto pr-1">
+                                <p class="text-center text-ink-muted text-sm italic py-10">
+                                    羊皮筆記尚為空白⋯⋯<br>請從左側酒單挑選心儀的佳餚。
+                                </p>
+                            </div>
+
+                            <div class="border-t border-bronze/65 mt-4 pt-4">
+                                <div class="flex justify-between items-center text-base sm:text-lg font-bold text-ink">
+                                    <span>帳單總計：</span>
+                                    <span id="total-gil" class="text-wax text-xl font-display tracking-wider">
+                                        0 Gil
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="mt-5 space-y-2.5">
+                                <button id="copy-rp-order-btn" type="button" class="w-full py-2.5 px-4 rounded bg-ink text-parchment-light text-xs sm:text-sm font-bold tracking-wider hover:bg-ink-light transition-colors shadow flex items-center justify-center gap-2 border border-bronze">
+                                    <i class="fa-solid fa-comment-dots text-bronze-light"></i>
+                                    <span>複製遊戲內 /say 點餐台詞</span>
+                                </button>
+                                <div class="flex gap-2">
+                                    <button id="clear-order-btn" type="button" class="px-3 py-2.5 rounded border border-bronze/80 text-xs font-semibold text-ink-light hover:bg-parchment-dark transition-colors">
+                                        清空筆記
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 分頁 Ⅲ：駐館人員 (Staff Page) ==================== -->
+        <section id="page-staff" data-page="staff" class="page-view py-4 sm:py-8 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <span class="font-display text-xs tracking-[0.3em] text-bronze-dark uppercase block mb-2">Keepers of the Hearth · 卷宗 Ⅲ</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-ink tracking-widest">駐館人員</h2>
+                    <p class="text-ink-muted text-sm sm:text-base mt-2">守護奧汀海霧村 10區 7號這座臨海酒館的駐館人員</p>
+                    <div class="flex items-center justify-center gap-2 mt-3">
+                        <span class="w-16 h-[1px] bg-bronze"></span>
+                        <span class="text-wax text-xs">◆</span>
+                        <span class="w-16 h-[1px] bg-bronze"></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <p class="col-span-full text-center text-ink-muted py-8" role="status">正在載入駐館人員名冊⋯⋯</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 分頁 Ⅳ：席位預約契書 (Reservation Page) ==================== -->
+        <section id="page-reserve" data-page="reserve" class="page-view py-4 sm:py-8 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="font-display text-xs tracking-[0.3em] text-bronze-dark uppercase block mb-2">Parchment of Passage · 卷宗 Ⅳ</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-ink tracking-widest">席位預約契書</h2>
+                    <p class="text-ink-muted text-sm sm:text-base mt-2">寫下您的冒險者名號與造訪時辰，白鴉信使將為您在奧汀海霧村 10區 7號保留席次</p>
+                    <div class="flex items-center justify-center gap-2 mt-3">
+                        <span class="w-16 h-[1px] bg-bronze"></span>
+                        <span class="text-wax text-xs">◆</span>
+                        <span class="w-16 h-[1px] bg-bronze"></span>
+                    </div>
+                </div>
+
+                <div class="manuscript-card double-ornate-border rounded-lg p-6 sm:p-12 relative overflow-hidden">
+                    <span class="brass-rivet top-2.5 left-2.5"></span>
+                    <span class="brass-rivet top-2.5 right-2.5"></span>
+                    <span class="brass-rivet bottom-2.5 left-2.5"></span>
+                    <span class="brass-rivet bottom-2.5 right-2.5"></span>
+                    <div class="aged-stain w-44 h-44 -bottom-12 -right-12"></div>
+
+                    <form id="reservation-form" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="guest-name" class="block text-sm font-bold text-ink tracking-wider mb-2">
+                                    <i class="fa-solid fa-user-shield text-wax mr-1.5"></i>冒險者名號 *
+                                </label>
+                                <input type="text" id="guest-name" required placeholder="例如：Y'shtola Rhul @ 奧汀"
+                                    class="w-full px-4 py-2.5 rounded bg-parchment-light/90 border border-bronze focus:border-wax focus:outline-none text-ink placeholder-ink-muted/60 shadow-inner">
+                            </div>
+                            <div>
+                                <label for="guest-contact" class="block text-sm font-bold text-ink tracking-wider mb-2">
+                                    <i class="fa-solid fa-crow text-wax mr-1.5"></i>莫古力信箱 / Discord 聯絡方式 *
+                                </label>
+                                <input type="text" id="guest-contact" required placeholder="例如：Discord ID 或遊戲內信箱"
+                                    class="w-full px-4 py-2.5 rounded bg-parchment-light/90 border border-bronze focus:border-wax focus:outline-none text-ink placeholder-ink-muted/60 shadow-inner">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                            <div>
+                                <label for="res-date" class="block text-sm font-bold text-ink tracking-wider mb-2">
+                                    <i class="fa-solid fa-calendar-days text-wax mr-1.5"></i>造訪日期 *
+                                </label>
+                                <input type="date" id="res-date" required
+                                    class="w-full px-4 py-2.5 rounded bg-parchment-light/90 border border-bronze focus:border-wax focus:outline-none text-ink shadow-inner">
+                            </div>
+                            <div>
+                                <label for="res-time" class="block text-sm font-bold text-ink tracking-wider mb-2">
+                                    <i class="fa-solid fa-hourglass-half text-wax mr-1.5"></i>預計抵達時間（現實時間） *
+                                </label>
+                                <select id="res-time" class="w-full px-4 py-2.5 rounded bg-parchment-light/90 border border-bronze focus:border-wax focus:outline-none text-ink shadow-inner">
+                                    <option value="21:00">21:00</option>
+                                    <option value="22:00">22:00</option>
+                                    <option value="23:00">23:00</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="res-guests" class="block text-sm font-bold text-ink tracking-wider mb-2">
+                                    <i class="fa-solid fa-users text-wax mr-1.5"></i>同行人數 *
+                                </label>
+                                <select id="res-guests" class="w-full px-4 py-2.5 rounded bg-parchment-light/90 border border-bronze focus:border-wax focus:outline-none text-ink shadow-inner">
+                                    <option value="1 位獨行旅人">1 位獨行旅人</option>
+                                    <option value="2 位冒險夥伴" selected>2 位冒險夥伴</option>
+                                    <option value="4 人輕銳小隊">4 人輕銳小隊</option>
+                                    <option value="8 人滿編討伐隊">8 人滿編討伐隊</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="res-zone" class="block text-sm font-bold text-ink tracking-wider mb-2">
+                                <i class="fa-solid fa-chair text-wax mr-1.5"></i>座位偏好
+                            </label>
+                            <select id="res-zone" class="w-full px-4 py-2.5 rounded bg-parchment-light/90 border border-bronze focus:border-wax focus:outline-none text-ink shadow-inner">
+                                <option value="二樓包廂">二樓包廂</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="res-notes" class="block text-sm font-bold text-ink tracking-wider mb-2">
+                                <i class="fa-solid fa-pen-nib text-wax mr-1.5"></i>備註
+                            </label>
+                            <textarea id="res-notes" rows="3" placeholder="如有其他需求，請在此填寫。"
+                                class="w-full px-4 py-2.5 rounded bg-parchment-light/90 border border-bronze focus:border-wax focus:outline-none text-ink placeholder-ink-muted/60 shadow-inner"></textarea>
+                        </div>
+
+                        <div class="pt-2 text-center">
+                            <button type="submit" class="w-full sm:w-auto px-10 py-4 rounded bg-wax text-parchment-light font-bold text-base sm:text-lg tracking-widest border-2 border-bronze-light shadow-lg hover:bg-wax-dark hover:-translate-y-0.5 transition-all inline-flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-stamp text-bronze-light"></i>
+                                <span>蓋下白鴉火漆印・送出契書</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- 預訂成功確認憑證（契書右下角直接使用 final.png 原圖） -->
+                    <div id="reservation-receipt" class="hidden py-2 space-y-6">
+                        <div class="text-center">
+                            <span class="font-display text-xs tracking-[0.28em] text-wax uppercase font-bold">Sealed by The White Raven</span>
+                            <h3 class="text-2xl sm:text-3xl font-black text-ink tracking-widest mt-1">席位預約契書已蓋印生效</h3>
+                            <p class="text-ink-muted text-sm mt-1">白鴉信使已將您的名單抄錄於掌櫃帳本，請直接前往 <strong class="text-ink">奧汀伺服器 · 海霧村 10區 7號</strong> 入座。</p>
+                        </div>
+
+                        <div class="max-w-xl mx-auto relative bg-parchment-light/90 border-2 border-bronze/80 rounded-lg p-6 sm:p-8 pb-24 sm:pb-16 text-left shadow-inner">
+                            <div class="flex items-center justify-between border-b border-bronze/50 pb-3 mb-4">
+                                <span class="font-display text-xs tracking-[0.22em] text-bronze-dark uppercase font-bold">Official Tavern Pass</span>
+                                <span class="text-xs font-bold text-wax">奧汀 · 海霧村 10區 7號</span>
+                            </div>
+
+                            <div id="receipt-details" class="space-y-2.5 text-sm sm:text-base text-ink"></div>
+
+                            <div class="absolute bottom-4 right-5 sm:bottom-5 sm:right-7 flex flex-col items-center pointer-events-none">
+                                <div id="wax-seal-badge" class="wax-seal w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center text-parchment-light border-2 border-wax-dark/70 p-2 overflow-hidden">
+                                    <img src="./final.png" alt="白鴉火漆印" class="w-full h-full object-contain rounded-full" />
+                                </div>
+                                <span class="text-[10px] font-display tracking-widest text-wax font-bold mt-1">WHITE RAVEN SEAL</span>
+                            </div>
+                        </div>
+
+                        <div class="text-center pt-2">
+                            <button id="reset-reservation-btn" type="button" class="px-6 py-2.5 rounded border border-bronze text-sm font-bold text-ink hover:bg-parchment-dark transition-colors">
+                                修改或另行預訂席次
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 頁尾 (Footer，開門前完全隱藏) ==================== -->
+    <footer class="tavern-interior-shell border-t border-bronze/60 bg-parchment-dark/75 pt-10 pb-28 sm:pb-14 px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <div class="max-w-4xl mx-auto space-y-3">
+            <div class="flex flex-wrap items-center justify-center gap-2 text-ink">
+                <span class="w-10 h-[1px] bg-bronze"></span>
+                <i class="fa-solid fa-crow text-wax"></i>
+                <span class="font-bold tracking-widest text-base sm:text-lg">白鴉之憩 · 奧汀伺服器 · 海霧村 10區 7號</span>
+                <i class="fa-solid fa-crow text-wax scale-x-[-1]"></i>
+                <span class="w-10 h-[1px] bg-bronze"></span>
+            </div>
+            <p class="text-xs sm:text-sm text-ink-light tracking-wider">
+                營業時間：每逢星夜 21:00 至 24:00 ｜ 據點座標：Odin · Mist Ward 10, Plot 7
+            </p>
+            <p class="text-[11px] text-ink-muted font-display tracking-widest">
+                © 第七星曆 · THE WHITE RAVEN'S REST EORZEA RP TAVERN. ALL RIGHTS RESERVED.
+            </p>
+        </div>
+    </footer>
+
+    <!-- 原生 MP3 背景音樂 -->
+    <audio id="tavern-ambient-audio" src="./traveler-song.mp3" preload="metadata" loop></audio>
+
+    <div id="bard-music-widget" role="region" aria-label="駐館背景音樂控制器"
+        class="tavern-interior-shell bard-music-widget fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-30 rounded-xl px-3.5 py-2.5 sm:px-4 sm:py-3 max-w-[calc(100vw-2rem)] sm:max-w-xs text-ink transition-all">
+        <div class="flex items-center gap-2.5 sm:gap-3">
+            <button type="button" id="music-play-btn" aria-label="播放或暫停背景音樂"
+                class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-wax hover:bg-wax-dark text-parchment-light border border-bronze-light shadow flex items-center justify-center shrink-0 transition-transform active:scale-95">
+                <i id="music-play-icon" class="fa-solid fa-play text-xs sm:text-sm ml-0.5"></i>
+            </button>
+
+            <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                    <span id="music-status-dot" class="w-2 h-2 rounded-full bg-bronze-dark shrink-0"></span>
+                    <p id="music-track-title" class="text-xs sm:text-[13px] font-bold text-ink truncate" title="旅者的旅謠 · Brandon Fiechter's Music">
+                        旅者的旅謠
+                    </p>
+                </div>
+                <p id="music-status-text" class="text-[10px] sm:text-[11px] text-ink-muted tracking-wider truncate mt-0.5">
+                    推開木門後開始演奏
+                </p>
+            </div>
+
+            <button type="button" id="music-mute-btn" aria-label="靜音或取消靜音"
+                class="w-8 h-8 rounded-lg bg-parchment-light/85 hover:bg-parchment-light text-ink hover:text-wax border border-bronze/75 flex items-center justify-center shrink-0 transition-colors">
+                <i id="music-mute-icon" class="fa-solid fa-volume-high text-xs"></i>
+            </button>
+
+            <button type="button" id="replay-door-btn" onclick="replayTavernDoorEntrance()" aria-label="重播開門特效" title="重播開門特效"
+                class="w-8 h-8 rounded-lg bg-parchment-light/85 hover:bg-wax text-ink hover:text-parchment-light border border-bronze/75 flex items-center justify-center shrink-0 transition-colors">
+                <i class="fa-solid fa-door-open text-xs"></i>
+            </button>
+        </div>
+
+        <div class="flex items-center gap-2 mt-2.5 pt-2 border-t border-bronze/35">
+            <i class="fa-solid fa-sliders text-[10px] text-bronze-dark shrink-0"></i>
+            <input type="range" id="music-volume-slider" min="0" max="100" value="45" aria-label="調整音樂音量"
+                class="bard-volume-slider flex-1">
+            <span id="music-volume-label" class="font-display text-[11px] font-bold text-ink-light w-9 text-right shrink-0">
+                45%
+            </span>
+        </div>
+    </div>
+
+    <div id="toast-notification" class="fixed bottom-28 sm:bottom-6 right-4 sm:right-6 z-40 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 max-w-[calc(100vw-2rem)]">
+        <div class="bg-ink text-parchment-light px-4 sm:px-5 py-3 rounded shadow-xl border border-bronze flex items-center gap-2.5 text-xs sm:text-sm font-medium tracking-wider">
+            <i class="fa-solid fa-feather-pointed text-bronze-light shrink-0"></i>
+            <span id="toast-message">已將佳餚記上羊皮筆記</span>
+        </div>
+    </div>
+
+    <script>
+        const menuData = [
+            {
+                id: 'f1', category: 'food', name: '煙燻迅猛龍排', enName: 'Smoked Raptor', badge: '看板主菜', gil: 2800,
+                desc: '嚴選鮮嫩迅猛龍腰內肉，以黑衣森林蘋果木慢火煙燻，佐庫爾札斯黑胡椒與烤時蔬，賦予戰士充沛的堅韌與信念。',
+                iconBg: 'linear-gradient(135deg, #6E2318 0%, #3D100A 100%)',
+                iconSvg: `<svg viewBox="0 0 48 48" class="w-full h-full p-1.5"><ellipse cx="24" cy="31" rx="18" ry="8" fill="#B8B2A6" stroke="#4D4840" stroke-width="1.5"/><path d="M11 27C11 21 20 17 31 19C37 20 39 25 36 29C32 33 17 33 11 27Z" fill="#8C3623" stroke="#45150B" stroke-width="1.5"/><path d="M16 23L22 29M22 21L28 28M28 21L33 27" stroke="#3B1108" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="29" r="2.5" fill="#5D8A38"/><circle cx="33" cy="30" r="2.2" fill="#D97724"/></svg>`
+            },
+            {
+                id: 'f2', category: 'food', name: '燉牛肉', enName: 'Beef Stew', badge: '北境暖胃', gil: 2200,
+                desc: '大塊奧爾什方同款厚切牛肉與紅蘿蔔、馬鈴薯及紅酒慢燉數小時，湯汁濃郁醇厚，是抵禦庫爾札斯寒風的最佳良伴。',
+                iconBg: 'linear-gradient(135deg, #7A3B1E 0%, #3E1B0B 100%)',
+                iconSvg: `<svg viewBox="0 0 48 48" class="w-full h-full p-1.5"><path d="M8 23H40L36 36C35 39 13 39 12 36L8 23Z" fill="#5C3A24" stroke="#2B180C" stroke-width="1.5"/><ellipse cx="24" cy="23" rx="16" ry="5" fill="#9E3A1E" stroke="#4A1708" stroke-width="1.5"/><rect x="16" y="20" width="6" height="5" rx="1.5" fill="#592212"/><circle cx="28" cy="22" r="3" fill="#E07A28"/><circle cx="22" cy="24" r="2.5" fill="#E6C67A"/><path d="M18 14C17 11 20 10 19 7M26 13C25 10 28 9 27 6" stroke="#F5EFE6" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/></svg>`
+            },
+            {
+                id: 'f3', category: 'food', name: '騎士麵包', enName: "Knight's Bread", badge: '現烤麥香', gil: 1100,
+                desc: '伊修加德神殿騎士團行軍必備的雙份麥香硬皮麵包，外殼酥脆、內裡鬆軟彈牙，塗抹海鹽奶油風味更佳。',
+                iconBg: 'linear-gradient(135deg, #8A5E24 0%, #4A2F0D 100%)',
+                iconSvg: `<svg viewBox="0 0 48 48" class="w-full h-full p-1.5"><path d="M10 31C10 21 17 15 24 15C31 15 38 21 38 31C38 34 35 36 32 36H16C13 36 10 34 10 31Z" fill="#D99848" stroke="#6E4112" stroke-width="1.8"/><path d="M18 19L21 25M24 18L24 25M30 19L27 25" stroke="#8C5319" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="24" cy="33" rx="12" ry="2.5" fill="#F2C885" opacity="0.5"/></svg>`
+            },
+            {
+                id: 'f4', category: 'food', name: '炒蘑菇', enName: 'Sauteed Mushrooms', badge: '森林採集', gil: 1400,
+                desc: '清晨採自黑衣森林林蔭的吉利吉蘑菇與香草，以高火蒜香奶油快炒逼出鮮甜汁水，開胃爽口。',
+                iconBg: 'linear-gradient(135deg, #4B5E2E 0%, #243014 100%)',
+                iconSvg: `<svg viewBox="0 0 48 48" class="w-full h-full p-1.5"><ellipse cx="24" cy="34" rx="17" ry="6" fill="#C9C2B4" stroke="#524C42" stroke-width="1.5"/><path d="M13 26C13 20 23 20 23 26H13Z" fill="#A67449" stroke="#54361C" stroke-width="1.5"/><rect x="16.5" y="26" width="3" height="5" fill="#EFE4CE"/><path d="M23 24C23 17 35 17 35 24H23Z" fill="#8C5830" stroke="#472B14" stroke-width="1.5"/><rect x="27.5" y="24" width="3.5" height="6" fill="#EFE4CE"/><circle cx="21" cy="31" r="2" fill="#63963B"/></svg>`
+            },
+            {
+                id: 'f5', category: 'food', name: '羅蘭莓起司蛋糕', enName: 'Rolanberry Cheesecake', badge: '詩人最愛', gil: 1850,
+                desc: '拉諾西亞特產鮮紅羅蘭莓果醬淋於綿密重乳酪蛋糕上，酸甜交織的果香能瞬間撫平討伐蠻神後的疲憊。',
+                iconBg: 'linear-gradient(135deg, #82263C 0%, #45101D 100%)',
+                iconSvg: `<svg viewBox="0 0 48 48" class="w-full h-full p-1.5"><ellipse cx="24" cy="36" rx="17" ry="5" fill="#E3DDD1" stroke="#6E685F" stroke-width="1.4"/><path d="M12 24L34 19V32L12 34V24Z" fill="#F7E4B2" stroke="#8F7135" stroke-width="1.5"/><path d="M12 24L34 19L30 15L12 24Z" fill="#C92A42" stroke="#751120" stroke-width="1.2"/><circle cx="22" cy="18" r="3" fill="#B81D35" stroke="#5E0B18" stroke-width="1.2"/><path d="M23 15L26 13" stroke="#4D802B" stroke-width="1.5" stroke-linecap="round"/></svg>`
+            },
+            {
+                id: 'f6', category: 'food', name: '蜂蜜松餅', enName: 'Honey Muffin', badge: '午後茶點', gil: 1250,
+                desc: '淋滿格里達尼亞野花蜂蜜的金黃烘烤松餅，口感濕潤蓬鬆，散發溫暖焦糖與蜂巢甜香。',
+                iconBg: 'linear-gradient(135deg, #94651D 0%, #4D320A 100%)',
+                iconSvg: `<svg viewBox="0 0 48 48" class="w-full h-full p-1.5"><path d="M15 26H33L30 37H18L15 26Z" fill="#7D4E24" stroke="#3D220B" stroke-width="1.5"/><path d="M13 26C13 18 35 18 35 26C35 28 13 28 13 26Z" fill="#E8A948" stroke="#7A4C10" stroke-width="1.5"/><path d="M18 21C21 24 23 26 24 29C25 25 28 24 30 21" fill="#F7C844"/></svg>`
+            },
+            {
+                id: 'd1', category: 'drinks', name: '蜂蜜酒', enName: 'Mead', badge: '鎮店佳釀', gil: 1500,
+                desc: '採用格里達尼亞純天然百花蜂蜜與山泉水於橡木桶低溫發酵，入口清甜順口，尾韻帶有淡淡琥珀花香。',
+                iconBg: 'linear-gradient(135deg, #8F641E 0%, #4A310A 100%)',
+                iconSvg: `<svg viewBox="0 0 48 48" class="w-full h-full p-1.5"><path d="M16 14H32L30 35C29.5 38 18.5 38 18 35L16 14Z" fill="#E6A430" stroke="#6E460B" stroke-width="1.8"/><path d="M31 18H36C38 18 38 28 36 28H30.5" fill="none" stroke="#6E460B" stroke-width="2.2"/><path d="M15 14C15 11 33 11 33 14Z" fill="#FFF7E6"/><circle cx="22" cy="24" r="1.5" fill="#FFF3CC" opacity="0.8"/><circle cx="26" cy="29" r="1.2" fill="#FFF3CC" opacity="0.8"/></svg>`
+            },
+            {
+                id: 'd2', category: 'drinks', name: '矮人麥酒', enName: "Dwarven Ale", badge: '烈酒豪飲', gil: 1800,
+                desc: '源自諾弗蘭特寇爾維西亞的矮人秘傳重烘焙大麥黑啤，麥芽焦香濃烈、酒花苦韻十足，酒量不佳者切勿輕易乾杯！',
+                iconBg: 'linear-gradient(135deg, #523219 0%, #261508 100%)',
+                iconSvg: `<svg viewBox="0 0 48 48" class="w-full h-full p-1.5"><rect x="14" y="15" width="18" height="22" rx="2" fill="#4A2511" stroke="#1F0E05" stroke-width="1.8"/><path d="M32 19H37C39 19 39 31 37 31H32" fill="none" stroke="#8C6239" stroke-width="2.5"/><path d="M13 15C13 10 33 10 33 15C33 17 13 17 13 15Z" fill="#F7EFE1" stroke="#B8A992" stroke-width="1"/><line x1="14" y1="21" x2="32" y2="21" stroke="#99723B" stroke-width="1.5"/><line x1="14" y1="31" x2="32" y2="31" stroke="#99723B" stroke-width="1.5"/></svg>`
+            },
+            {
+                id: 'd3', category: 'drinks', name: '香料熱紅酒', enName: 'Mulled Spiced Wine', badge: '冬夜推薦', gil: 1650,
+                desc: '薩納蘭紅葡萄酒加入肉桂棒、丁香、八角與甜橙片文火溫煮，啜飲一口便能讓暖流直達指尖。',
+                iconBg: 'linear-gradient(135deg, #751A22 0%, #3B090E 100%)',
+                iconSvg: `<svg viewBox="0 0 48 48" class="w-full h-full p-1.5"><path d="M15 14H33C33 23 29 27 24 27C19 27 15 23 15 14Z" fill="#8F1D2C" stroke="#420911" stroke-width="1.6"/><line x1="24" y1="27" x2="24" y2="36" stroke="#C9B896" stroke-width="2.2"/><ellipse cx="24" cy="36" rx="7" ry="2" fill="#C9B896"/><line x1="27" y1="11" x2="22" y2="21" stroke="#A65E2E" stroke-width="2.2" stroke-linecap="round"/></svg>`
+            },
+            {
+                id: 'd4', category: 'drinks', name: '羅蘭莓奶昔', enName: 'Rolanberry Lassi', badge: '無酒精果飲', gil: 1300,
+                desc: '新鮮羅蘭莓果泥與濃醇鮮乳打製而成的粉紫冰飲，酸甜綿密、清爽解膩，深受不飲酒的冒險者喜愛。',
+                iconBg: 'linear-gradient(135deg, #7D3B68 0%, #3D1831 100%)',
+                iconSvg: `<svg viewBox="0 0 48 48" class="w-full h-full p-1.5"><path d="M17 15H31L29 37H19L17 15Z" fill="#E394BE" stroke="#753458" stroke-width="1.6"/><path d="M16 15C16 11 32 11 32 15Z" fill="#FFF7FA"/><line x1="26" y1="9" x2="23" y2="22" stroke="#D9385A" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="13" r="2.2" fill="#B81D48"/></svg>`
+            },
+            {
+                id: 'd5', category: 'drinks', name: '蘋果汁', enName: 'Apple Juice', badge: '經典果釀', gil: 950,
+                desc: '黑衣森林紅蘋果現榨冷濾而成，保留天然果香與清澈金黃色澤，詠唱系法師冥想與休息時的定番飲品。',
+                iconBg: 'linear-gradient(135deg, #876A24 0%, #42330E 100%)',
+                iconSvg: `<svg viewBox="0 0 48 48" class="w-full h-full p-1.5"><rect x="17" y="15" width="14" height="22" rx="2" fill="#E8B938" stroke="#785B12" stroke-width="1.6"/><line x1="17" y1="19" x2="31" y2="19" stroke="#FFF4CC" stroke-width="1.5"/><circle cx="31" cy="14" r="3.5" fill="#C93228" stroke="#69140E" stroke-width="1.2"/></svg>`
+            },
+            {
+                id: 's1', category: 'sets', name: '光之戰士凱旋盛宴套餐', enName: "Warrior of Light's Feast Set", badge: '豪華全餐', gil: 4600,
+                desc: '【內含：煙燻迅猛龍排 ＋ 騎士麵包 ＋ 蜂蜜酒（或羅蘭莓奶昔）】專為討伐歸來的英雄準備，主菜、主食與佳釀一次備齊（現省 800 Gil）。',
+                iconBg: 'linear-gradient(135deg, #8C2A1E 0%, #4A120B 100%)',
+                iconSvg: `<svg viewBox="0 0 48 48" class="w-full h-full p-1.5"><ellipse cx="21" cy="32" rx="14" ry="6" fill="#C7C0B2" stroke="#4D4840" stroke-width="1.4"/><path d="M11 29C11 24 19 21 27 23C31 24 32 28 29 31C26 34 15 34 11 29Z" fill="#8C3623" stroke="#45150B" stroke-width="1.4"/><path d="M32 14H41L39.5 30H33.5L32 14Z" fill="#E6A430" stroke="#6E460B" stroke-width="1.4"/><path d="M12 16L16 11L24 14L32 11L36 16" fill="none" stroke="#F5C84C" stroke-width="2" stroke-linecap="round"/></svg>`
+            },
+            {
+                id: 's2', category: 'sets', name: '伊修加德雪原暖冬套餐', enName: 'Ishgardian Hearth Combo', badge: '暖心雙拼', gil: 3900,
+                desc: '【內含：燉牛肉 ＋ 炒蘑菇 ＋ 香料熱紅酒】濃郁肉汁搭配森林時蔬與肉桂熱紅酒，驅散一切寒意與疲勞（現省 1,350 Gil）。',
+                iconBg: 'linear-gradient(135deg, #6E3920 0%, #36190B 100%)',
+                iconSvg: `<svg viewBox="0 0 48 48" class="w-full h-full p-1.5"><path d="M8 25H31L28 36H11L8 25Z" fill="#5C3A24" stroke="#2B180C" stroke-width="1.4"/><ellipse cx="19.5" cy="25" rx="11.5" ry="4" fill="#9E3A1E"/><path d="M32 15H42C42 21 39.5 24 37 24C34.5 24 32 21 32 15Z" fill="#8F1D2C" stroke="#420911" stroke-width="1.4"/><line x1="37" y1="24" x2="37" y2="33" stroke="#C9B896" stroke-width="2"/></svg>`
+            },
+            {
+                id: 's3', category: 'sets', name: '吟遊詩人午後茶敘套餐', enName: "Bard's Afternoon Tea Set", badge: '雙人甜點組', gil: 3500,
+                desc: '【內含：羅蘭莓起司蛋糕 ＋ 蜂蜜松餅 ＋ 蘋果汁 2 杯】適合在壁爐旁聆聽豎琴演奏、交換旅途情報的精緻午茶組合（現省 1,500 Gil）。',
+                iconBg: 'linear-gradient(135deg, #7A3256 0%, #3B1427 100%)',
+                iconSvg: `<svg viewBox="0 0 48 48" class="w-full h-full p-1.5"><path d="M9 28L25 24V34L9 36V28Z" fill="#F7E4B2" stroke="#8F7135" stroke-width="1.4"/><path d="M9 28L25 24L22 21L9 28Z" fill="#C92A42"/><rect x="29" y="16" width="10" height="17" rx="1.5" fill="#E8B938" stroke="#785B12" stroke-width="1.4"/><circle cx="27" cy="33" r="4.5" fill="#E8A948" stroke="#7A4C10" stroke-width="1.3"/></svg>`
+            }
+        ];
+
+        const categoryMeta = {
+            food: { title: 'Ⅰ. 爐火餐點（食物類）', subtitle: 'Hearthside Culinarian Specialties' },
+            drinks: { title: 'Ⅱ. 酒窖佳釀（飲品與酒類）', subtitle: 'Cellar Ales, Mead & Refreshments' },
+            sets: { title: 'Ⅲ. 冒險者盛宴（套餐類）', subtitle: 'Adventurer Combo Feasts' }
+        };
+
+        let currentPage = 'cover';
+        let currentCategory = 'all';
+        let orderCart = {};
+
+        const pageLabels = {
+            cover: 'Ⅰ. 酒館封面',
+            menu: 'Ⅱ. 珍饈酒單',
+            staff: 'Ⅲ. 駐館人員',
+            reserve: 'Ⅳ. 席位預約'
+        };
+
+        const pageViews = document.querySelectorAll('.page-view');
+        const grimoireDrawer = document.getElementById('grimoire-drawer');
+        const drawerBackdrop = document.getElementById('drawer-backdrop');
+        const openDrawerBtn = document.getElementById('open-drawer-btn');
+        const closeDrawerBtn = document.getElementById('close-drawer-btn');
+        const drawerNavItems = document.querySelectorAll('.drawer-nav-item');
+        const currentPageTag = document.getElementById('current-page-tag');
+        const quickOrderPill = document.getElementById('quick-order-pill');
+        const quickOrderCount = document.getElementById('quick-order-count');
+
+        const menuContainer = document.getElementById('menu-items-container');
+        const menuCountLabel = document.getElementById('menu-count-label');
+        const tabButtons = document.querySelectorAll('.menu-tab');
+        const orderListEl = document.getElementById('order-list');
+        const totalGilEl = document.getElementById('total-gil');
+        const copyRpOrderBtn = document.getElementById('copy-rp-order-btn');
+        const clearOrderBtn = document.getElementById('clear-order-btn');
+        const toastEl = document.getElementById('toast-notification');
+        const toastMsgEl = document.getElementById('toast-message');
+
+        function openGrimoireDrawer() {
+            grimoireDrawer.classList.remove('translate-x-full');
+            grimoireDrawer.setAttribute('aria-hidden', 'false');
+            openDrawerBtn.setAttribute('aria-expanded', 'true');
+            drawerBackdrop.classList.remove('opacity-0', 'pointer-events-none');
+            drawerBackdrop.classList.add('opacity-100', 'pointer-events-auto');
+        }
+
+        function closeGrimoireDrawer() {
+            grimoireDrawer.classList.add('translate-x-full');
+            grimoireDrawer.setAttribute('aria-hidden', 'true');
+            openDrawerBtn.setAttribute('aria-expanded', 'false');
+            drawerBackdrop.classList.remove('opacity-100', 'pointer-events-auto');
+            drawerBackdrop.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        openDrawerBtn.addEventListener('click', openGrimoireDrawer);
+        closeDrawerBtn.addEventListener('click', closeGrimoireDrawer);
+        drawerBackdrop.addEventListener('click', closeGrimoireDrawer);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeGrimoireDrawer();
+        });
+
+        window.navigateTo = function(pageKey) {
+            if (!pageLabels[pageKey]) return;
+            currentPage = pageKey;
+
+            pageViews.forEach(sec => {
+                if (sec.dataset.page === pageKey) {
+                    sec.classList.add('active-page');
+                } else {
+                    sec.classList.remove('active-page');
+                }
+            });
+
+            currentPageTag.textContent = pageLabels[pageKey];
+
+            drawerNavItems.forEach(item => {
+                const isTarget = item.dataset.nav === pageKey;
+                const numEl = item.querySelector('.nav-num');
+                const iconEl = item.querySelector('.nav-indicator');
+                if (isTarget) {
+                    item.className = 'drawer-nav-item w-full text-left px-4 py-3.5 rounded-lg border-2 border-bronze-light bg-wax text-parchment-light shadow-md transition-all flex items-center justify-between group';
+                    if (numEl) numEl.classList.add('text-bronze-light');
+                    if (iconEl) iconEl.classList.add('text-bronze-light');
+                } else {
+                    item.className = 'drawer-nav-item w-full text-left px-4 py-3.5 rounded-lg border border-bronze/65 bg-parchment-light/85 text-ink hover:border-wax hover:bg-parchment-light transition-all flex items-center justify-between group';
+                    if (numEl) numEl.classList.remove('text-bronze-light');
+                    if (iconEl) iconEl.classList.remove('text-bronze-light');
+                }
+            });
+
+            closeGrimoireDrawer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        drawerNavItems.forEach(btn => {
+            btn.addEventListener('click', () => navigateTo(btn.dataset.nav));
+        });
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toastMsgEl.textContent = msg;
+            toastEl.classList.remove('opacity-0', 'translate-y-3');
+            toastEl.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.remove('opacity-100', 'translate-y-0');
+                toastEl.classList.add('opacity-0', 'translate-y-3');
+            }, 2600);
+        }
+
+        function renderSingleItemHTML(item) {
+            return `
+                <div class="group border-b border-dashed border-bronze/45 pb-5 last:border-b-0 last:pb-0 flex gap-3.5 sm:gap-4 items-start">
+                    <div class="ff14-item-slot mt-0.5" style="background: ${item.iconBg};" title="${item.name} (${item.enName})">
+                        ${item.iconSvg}
+                        <span class="absolute bottom-0.5 right-1 text-[9px] font-display font-bold text-amber-200 drop-shadow">HQ</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 mb-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h4 class="text-lg sm:text-xl font-bold text-ink group-hover:text-wax transition-colors">${item.name}</h4>
+                                <span class="text-xs font-display text-ink-muted tracking-wider">${item.enName}</span>
+                                <span class="px-2 py-0.5 text-[11px] font-semibold rounded bg-wax/15 text-wax border border-wax/35">${item.badge}</span>
+                            </div>
+                            <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 mt-1 sm:mt-0">
+                                <div class="flex items-center gap-1 font-display font-bold text-ink text-base sm:text-lg">
+                                    <span>${item.gil.toLocaleString()}</span>
+                                    <span class="text-xs text-bronze-dark font-bold">Gil</span>
+                                </div>
+                                <button onclick="addToOrder('${item.id}')" type="button"
+                                    class="px-3 py-1 rounded bg-parchment-light border border-bronze hover:bg-wax hover:text-parchment-light hover:border-wax text-xs font-bold tracking-wider transition-all shadow-sm flex items-center gap-1">
+                                    <i class="fa-solid fa-plus text-[10px]"></i> 加入筆記
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-sm sm:text-base text-ink-light leading-relaxed">${item.desc}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderMenu() {
+            const categoriesToRender = currentCategory === 'all' ? ['food', 'drinks', 'sets'] : [currentCategory];
+            let totalShown = 0;
+            let html = '';
+
+            categoriesToRender.forEach(catKey => {
+                const items = menuData.filter(item => item.category === catKey);
+                totalShown += items.length;
+                const meta = categoryMeta[catKey];
+                html += `
+                    <div class="space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between border-b-2 border-bronze/65 pb-2">
+                            <h3 class="text-lg sm:text-xl font-black text-wax tracking-wider">${meta.title}</h3>
+                            <span class="font-display text-xs tracking-[0.2em] text-bronze-dark uppercase">${meta.subtitle}</span>
+                        </div>
+                        <div class="space-y-5 pt-1">${items.map(renderSingleItemHTML).join('')}</div>
+                    </div>
+                `;
+            });
+
+            menuCountLabel.textContent = `共 ${totalShown} 道珍饈`;
+            menuContainer.innerHTML = html;
+        }
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-wax', 'text-parchment-light', 'shadow');
+                    b.classList.add('bg-parchment-light/85', 'text-ink');
+                });
+                btn.classList.add('active', 'bg-wax', 'text-parchment-light', 'shadow');
+                btn.classList.remove('bg-parchment-light/85', 'text-ink');
+                currentCategory = btn.dataset.category;
+                renderMenu();
+            });
+        });
+
+        window.addToOrder = function(id) {
+            const item = menuData.find(m => m.id === id);
+            if (!item) return;
+            orderCart[id] = orderCart[id] ? { item, qty: orderCart[id].qty + 1 } : { item, qty: 1 };
+            renderOrder();
+            showToast(`已將「${item.name}」抄錄至點餐筆記`);
+        };
+
+        window.updateOrderQty = function(id, delta) {
+            if (!orderCart[id]) return;
+            orderCart[id].qty += delta;
+            if (orderCart[id].qty <= 0) delete orderCart[id];
+            renderOrder();
+        };
+
+        function renderOrder() {
+            const entries = Object.values(orderCart);
+            const totalQty = entries.reduce((sum, e) => sum + e.qty, 0);
+
+            if (totalQty > 0) {
+                quickOrderPill.classList.remove('hidden');
+                quickOrderPill.classList.add('flex');
+                quickOrderCount.textContent = totalQty;
+            } else {
+                quickOrderPill.classList.add('hidden');
+                quickOrderPill.classList.remove('flex');
+            }
+
+            if (entries.length === 0) {
+                orderListEl.innerHTML = `<p class="text-center text-ink-muted text-sm italic py-10">羊皮筆記尚為空白⋯⋯<br>請從左側酒單挑選心儀的佳餚。</p>`;
+                totalGilEl.textContent = '0 Gil';
+                return;
+            }
+
+            let totalGil = 0;
+            orderListEl.innerHTML = entries.map(({ item, qty }) => {
+                totalGil += item.gil * qty;
+                return `
+                    <div class="flex items-center justify-between gap-2 bg-parchment-light/90 px-3 py-2 rounded border border-bronze/55 text-sm">
+                        <div class="min-w-0 flex-1">
+                            <p class="font-bold text-ink truncate">${item.name}</p>
+                            <p class="text-xs text-ink-muted font-display">${item.gil.toLocaleString()} Gil × ${qty}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="updateOrderQty('${item.id}', -1)" aria-label="減少數量" class="w-6 h-6 rounded border border-bronze/75 text-ink hover:bg-parchment-dark flex items-center justify-center text-xs">-</button>
+                            <span class="w-5 text-center font-bold text-ink text-xs">${qty}</span>
+                            <button type="button" onclick="updateOrderQty('${item.id}', 1)" aria-label="增加數量" class="w-6 h-6 rounded border border-bronze/75 text-ink hover:bg-parchment-dark flex items-center justify-center text-xs">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalGilEl.textContent = `${totalGil.toLocaleString()} Gil`;
+        }
+
+        function fallbackCopyText(text) {
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = text;
+            tempTextarea.setAttribute('readonly', '');
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.opacity = '0';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('已複製遊戲內 /say 點餐台詞！');
+            } catch (err) {
+                showToast('複製失敗，請手動選取文字');
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        copyRpOrderBtn.addEventListener('click', () => {
+            const entries = Object.values(orderCart);
+            if (entries.length === 0) {
+                showToast('點餐筆記目前還是空的喔！');
+                return;
+            }
+            const itemsText = entries.map(e => `${e.item.name} ×${e.qty}`).join('、');
+            const rpCommand = `/say 您好！我需要 ${itemsText}，共計 ${totalGilEl.textContent}，麻煩您了！`;
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(rpCommand)
+                    .then(() => showToast('已複製遊戲內 /say 點餐台詞！'))
+                    .catch(() => fallbackCopyText(rpCommand));
+            } else {
+                fallbackCopyText(rpCommand);
+            }
+        });
+
+        clearOrderBtn.addEventListener('click', () => {
+            orderCart = {};
+            renderOrder();
+            showToast('已清空羊皮點餐筆記');
+        });
+
+        const resForm = document.getElementById('reservation-form');
+        const resReceipt = document.getElementById('reservation-receipt');
+        const resetResBtn = document.getElementById('reset-reservation-btn');
+        const resDateInput = document.getElementById('res-date');
+
+        const todayStr = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+        resDateInput.value = todayStr;
+        resDateInput.min = todayStr;
+
+        resForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('預約系統暫時無法連線，請重新整理後再試。');
+        });
+
+        resetResBtn.addEventListener('click', () => {
+            resReceipt.classList.add('hidden');
+            resForm.classList.remove('hidden');
+        });
+
+        renderMenu();
+        renderOrder();
+        navigateTo('cover');
+
+        (function initTavernDoorEntrance() {
+            const doorOverlay = document.getElementById('tavern-door-entrance');
+            let audioCtx = null;
+            let isOpening = false;
+            let revealTimer = null;
+            let dismissTimer = null;
+            let cleanupTimer = null;
+
+            function ensureAudioContext() {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return null;
+                if (!audioCtx) audioCtx = new AudioCtx();
+                if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+                return audioCtx;
+            }
+
+            function playHeavyOakDoorSound() {
+                const ctx = ensureAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                const latchOsc = ctx.createOscillator();
+                const latchGain = ctx.createGain();
+                latchOsc.type = 'triangle';
+                latchOsc.frequency.setValueAtTime(240, now);
+                latchOsc.frequency.exponentialRampToValueAtTime(75, now + 0.09);
+                latchGain.gain.setValueAtTime(0.001, now);
+                latchGain.gain.linearRampToValueAtTime(0.28, now + 0.012);
+                latchGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+                latchOsc.connect(latchGain);
+                latchGain.connect(ctx.destination);
+                latchOsc.start(now);
+                latchOsc.stop(now + 0.12);
+
+                const creakStart = now + 0.14;
+                const creakDur = 1.12;
+                const creakOsc1 = ctx.createOscillator();
+                const creakOsc2 = ctx.createOscillator();
+                const creakFilter = ctx.createBiquadFilter();
+                const creakGain = ctx.createGain();
+                creakOsc1.type = 'sawtooth';
+                creakOsc2.type = 'triangle';
+                creakOsc1.frequency.setValueAtTime(148, creakStart);
+                creakOsc1.frequency.linearRampToValueAtTime(215, creakStart + 0.35);
+                creakOsc1.frequency.linearRampToValueAtTime(172, creakStart + 0.72);
+                creakOsc1.frequency.linearRampToValueAtTime(126, creakStart + creakDur);
+                creakOsc2.frequency.setValueAtTime(302, creakStart);
+                creakOsc2.frequency.linearRampToValueAtTime(438, creakStart + 0.38);
+                creakOsc2.frequency.linearRampToValueAtTime(254, creakStart + creakDur);
+                creakFilter.type = 'bandpass';
+                creakFilter.frequency.setValueAtTime(520, creakStart);
+                creakFilter.Q.setValueAtTime(5.5, creakStart);
+                creakGain.gain.setValueAtTime(0.001, creakStart);
+                creakGain.gain.linearRampToValueAtTime(0.11, creakStart + 0.14);
+                creakGain.gain.linearRampToValueAtTime(0.075, creakStart + 0.65);
+                creakGain.gain.exponentialRampToValueAtTime(0.001, creakStart + creakDur);
+                creakOsc1.connect(creakFilter);
+                creakOsc2.connect(creakFilter);
+                creakFilter.connect(creakGain);
+                creakGain.connect(ctx.destination);
+                creakOsc1.start(creakStart);
+                creakOsc2.start(creakStart);
+                creakOsc1.stop(creakStart + creakDur + 0.02);
+                creakOsc2.stop(creakStart + creakDur + 0.02);
+
+                const bufferSize = Math.floor(ctx.sampleRate * 1.15);
+                const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) output[i] = Math.random() * 2 - 1;
+                const woodNoise = ctx.createBufferSource();
+                woodNoise.buffer = noiseBuffer;
+                const woodFilter = ctx.createBiquadFilter();
+                woodFilter.type = 'lowpass';
+                woodFilter.frequency.setValueAtTime(135, now + 0.12);
+                woodFilter.frequency.linearRampToValueAtTime(90, now + 1.25);
+                const woodGain = ctx.createGain();
+                woodGain.gain.setValueAtTime(0.001, now + 0.12);
+                woodGain.gain.linearRampToValueAtTime(0.24, now + 0.28);
+                woodGain.gain.exponentialRampToValueAtTime(0.001, now + 1.25);
+                woodNoise.connect(woodFilter);
+                woodFilter.connect(woodGain);
+                woodGain.connect(ctx.destination);
+                woodNoise.start(now + 0.12);
+
+                const bellTime = now + 0.85;
+                [1046.5, 1567.98].forEach((freq, idx) => {
+                    const bellOsc = ctx.createOscillator();
+                    const bellGain = ctx.createGain();
+                    bellOsc.type = 'sine';
+                    bellOsc.frequency.setValueAtTime(freq, bellTime);
+                    bellGain.gain.setValueAtTime(0.001, bellTime);
+                    bellGain.gain.linearRampToValueAtTime(idx === 0 ? 0.09 : 0.045, bellTime + 0.015);
+                    bellGain.gain.exponentialRampToValueAtTime(0.0008, bellTime + 1.1);
+                    bellOsc.connect(bellGain);
+                    bellGain.connect(ctx.destination);
+                    bellOsc.start(bellTime);
+                    bellOsc.stop(bellTime + 1.15);
+                });
+            }
+
+            window.triggerTavernDoorOpen = function() {
+                if (!doorOverlay || isOpening) return;
+                isOpening = true;
+                clearTimeout(revealTimer);
+                clearTimeout(dismissTimer);
+                clearTimeout(cleanupTimer);
+                playHeavyOakDoorSound();
+                if (typeof window.startTavernAmbientMusic === 'function') window.startTavernAmbientMusic();
+                doorOverlay.classList.remove('door-dismissed');
+                doorOverlay.classList.add('doors-opening');
+                doorOverlay.setAttribute('aria-hidden', 'true');
+                revealTimer = setTimeout(() => document.body.classList.add('tavern-entered'), 480);
+                dismissTimer = setTimeout(() => {
+                    doorOverlay.classList.add('door-dismissed');
+                    document.body.classList.remove('overflow-hidden');
+                }, 1350);
+                cleanupTimer = setTimeout(() => { isOpening = false; }, 1650);
+            };
+
+            window.replayTavernDoorEntrance = function() {
+                if (!doorOverlay) return;
+                clearTimeout(revealTimer);
+                clearTimeout(dismissTimer);
+                clearTimeout(cleanupTimer);
+                isOpening = false;
+                closeGrimoireDrawer();
+                document.body.classList.remove('tavern-entered');
+                document.body.classList.add('overflow-hidden');
+                doorOverlay.setAttribute('aria-hidden', 'false');
+                doorOverlay.classList.remove('doors-opening', 'door-dismissed');
+                void doorOverlay.offsetWidth;
+            };
+
+            document.addEventListener('pointerdown', () => ensureAudioContext(), { once: true, passive: true });
+        })();
+
+        (function initTavernMusicPlayer() {
+            const audio = document.getElementById('tavern-ambient-audio');
+            const playBtn = document.getElementById('music-play-btn');
+            const playIcon = document.getElementById('music-play-icon');
+            const muteBtn = document.getElementById('music-mute-btn');
+            const muteIcon = document.getElementById('music-mute-icon');
+            const slider = document.getElementById('music-volume-slider');
+            const volumeLabel = document.getElementById('music-volume-label');
+            const statusText = document.getElementById('music-status-text');
+            const statusDot = document.getElementById('music-status-dot');
+            const title = document.getElementById('music-track-title');
+            const TRACK_TITLE = '旅者的旅謠';
+            title.textContent = TRACK_TITLE;
+            title.title = TRACK_TITLE;
+            let lastVolume = 45;
+            let playAttempt = 0;
+
+            function syncPlayback(message) {
+                const playing = !audio.paused && !audio.ended;
+                playIcon.className = playing ? 'fa-solid fa-pause text-xs sm:text-sm' : 'fa-solid fa-play text-xs sm:text-sm ml-0.5';
+                statusDot.className = playing ? 'w-2 h-2 rounded-full bg-wax animate-pulse shrink-0' : 'w-2 h-2 rounded-full bg-bronze-dark shrink-0';
+                playBtn.setAttribute('aria-label', playing ? '暫停背景音樂' : '播放背景音樂');
+                statusText.textContent = message || (playing ? '正在循環演奏《' + TRACK_TITLE + '》' : '已暫停・點擊播放');
+            }
+
+            function setVolume(value) {
+                const volume = Math.max(0, Math.min(100, Number(value) || 0));
+                if (volume > 0) lastVolume = volume;
+                audio.volume = volume / 100;
+                audio.muted = volume === 0;
+                slider.value = volume;
+                volumeLabel.textContent = volume + '%';
+                muteIcon.className = volume === 0 ? 'fa-solid fa-volume-xmark text-xs text-wax' : volume < 50 ? 'fa-solid fa-volume-low text-xs' : 'fa-solid fa-volume-high text-xs';
+                muteBtn.setAttribute('aria-pressed', String(volume === 0));
+            }
+
+            window.startTavernAmbientMusic = async function () {
+                const attempt = ++playAttempt;
+                try {
+                    await audio.play();
+                    if (attempt === playAttempt) syncPlayback();
+                } catch (error) {
+                    if (attempt !== playAttempt) return;
+                    syncPlayback(error.name === 'NotAllowedError' ? '請點擊播放以啟動音樂' : '音樂無法播放・請確認 MP3 檔案');
+                }
+            };
+
+            playBtn.addEventListener('click', event => {
+                event.stopPropagation();
+                if (!audio.paused) { ++playAttempt; audio.pause(); }
+                else { window.startTavernAmbientMusic(); }
+            });
+
+            muteBtn.addEventListener('click', event => {
+                event.stopPropagation();
+                setVolume(audio.muted || audio.volume === 0 ? lastVolume : 0);
+            });
+
+            slider.addEventListener('input', () => setVolume(slider.value));
+            audio.addEventListener('playing', () => syncPlayback());
+            audio.addEventListener('pause', () => syncPlayback());
+            audio.addEventListener('waiting', () => { if (!audio.paused) syncPlayback('正在載入音樂⋯⋯'); });
+            audio.addEventListener('error', () => syncPlayback('音樂載入失敗・請確認 MP3 檔案'));
+            setVolume(slider.value);
+        })();
+    </script>
+
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- White Raven configuration -->
+    <script src="./js/config.js"></script>
+    <!-- White Raven frontend -->
+    <script src="./js/frontend.js?v=20261222-service-1"></script>
+</body>
+</html>

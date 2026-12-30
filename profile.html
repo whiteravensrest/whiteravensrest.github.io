@@ -681,6 +681,13 @@
                         </div>
 
 
+                        <div class="form-section">
+                            <h4><i class="fa-brands fa-threads" aria-hidden="true"></i> Threads 個人連結</h4>
+                            <label class="field-label" for="profile-threads-url">Threads 個人頁面網址（選填）</label>
+                            <input id="profile-threads-url" type="url" maxlength="500" placeholder="https://www.threads.com/@username" autocomplete="url" style="width:100%;box-sizing:border-box">
+                            <div class="field-footer"><small id="threads-hint">未填寫時，前臺不顯示按鈕。</small></div>
+                        </div>
+
                         <!-- 儲存操作 -->
 
                         <div class="form-actions">
@@ -794,6 +801,7 @@
                                    class="preview-en-name">
                                 </p>
 
+                                <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap">
                                 <div id="preview-service"
                                      class="preview-service off_duty">
 
@@ -809,6 +817,8 @@
 
                                 </div>
 
+                                <a id="preview-threads" target="_blank" rel="noopener noreferrer" hidden style="color:#694932;background:#e5d1af;border:1px solid #b59a72;border-radius:999px;padding:3px 8px;font-size:12px;text-decoration:none;white-space:nowrap"><i class="fa-brands fa-threads" aria-hidden="true"></i> Threads</a>
+                                </div>
                                 <div class="ornament">◆</div>
 
                                 <p id="preview-biography"
@@ -979,7 +989,7 @@
 
     <!-- 個人資料及照片構圖管理 -->
 
-    <script src="./js/profile.js?v=20261222-service1"></script>
+    <script src="./js/profile.js?v=20261231-threads1"></script>
 
 </body>
 

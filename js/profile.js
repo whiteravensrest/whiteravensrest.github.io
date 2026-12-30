@@ -186,6 +186,10 @@
     // 登入驗證
     // ==========================================
 
+    function validThreadsURL(value) {
+        return value.length <= 500 && /^https:\/\/(www\.)?threads\.(com|net)\/@[A-Za-z0-9._]+\/?$/.test(value);
+    }
+
     async function getProfileWithServiceDescription() {
         const profile = await request(
             db.rpc("raven_get_my_profile")
@@ -196,8 +200,10 @@
             db.rpc("raven_get_my_service_description")
         );
 
+        const threadsURL = await request(db.rpc("raven_get_my_threads_url"));
         return {
             ...profile,
+            threads_url: threadsURL ?? "",
             service_description: serviceDescription ?? ""
         };
     }
@@ -739,6 +745,16 @@
         $("preview-service-description-section").hidden =
             !serviceDescription;
 
+        const threadsURL = $("profile-threads-url").value.trim();
+        const link = $("preview-threads");
+        const valid = validThreadsURL(threadsURL);
+        link.hidden = !valid;
+        if (valid) link.href = threadsURL;
+        else link.removeAttribute("href");
+        $("threads-hint").textContent = threadsURL && !valid
+            ? "請輸入有效的 Threads 個人頁面網址。"
+            : "未填寫時，前臺不顯示按鈕。";
+
         const quoteElement = $("preview-quote");
 
         quoteElement.textContent =
@@ -768,6 +784,8 @@
 
         $("profile-service-description").value =
             state.profile.service_description || "";
+
+        $("profile-threads-url").value = state.profile.threads_url || "";
 
         $("image-url").value =
             state.profile.image_url || "";
@@ -1188,6 +1206,7 @@
             "profile-quote",
 
             "profile-service-description",
+            "profile-threads-url",
 
             "image-position-x",
 
@@ -1246,6 +1265,12 @@
 
         const serviceDescription =
             $("profile-service-description").value.trim();
+
+        const threadsURL = $("profile-threads-url").value.trim();
+        if (threadsURL && !validThreadsURL(threadsURL)) {
+            showMessage("請輸入有效的 Threads 個人頁面網址。", "warning");
+            return;
+        }
 
         const enteredURL =
             $("image-url").value.trim();
@@ -1408,12 +1433,19 @@
             }
 
             state.profile.service_description = serviceDescription;
+            try {
+                await request(db.rpc("raven_update_my_threads_url", { p_threads_url: threadsURL }));
+            } catch (error) {
+                setDirty(true);
+                throw new Error("個人資料及服務內容已儲存，但 Threads 連結未能儲存。原因：" + (error?.message || "未知錯誤"));
+            }
+            state.profile.threads_url = threadsURL;
 
             fillProfileForm();
 
             showMessage(
 
-                "個人資料、服務內容及照片構圖已成功儲存。",
+                "個人資料、服務內容、Threads 連結及照片構圖已成功儲存。",
 
                 "success",
 
@@ -1628,6 +1660,8 @@
                 setDirty(true);
             }
         );
+
+        $("profile-threads-url").addEventListener("input", () => { updateTextPreview(); setDirty(true); });
 
         $("image-file").addEventListener(
 

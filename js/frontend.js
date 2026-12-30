@@ -409,6 +409,36 @@
             margin: 9px 0;
         }
 
+        .raven-staff-social-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 4px 8px;
+            margin: 9px 0;
+            max-width: 100%;
+        }
+        .raven-staff-social-row .raven-staff-status { margin: 0; white-space: nowrap; }
+        .raven-staff-threads {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            border: 1px solid #b59a72;
+            border-radius: 999px;
+            background: #e5d1af;
+            color: #694932;
+            font-size: 12px;
+            line-height: inherit;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: background .2s, color .2s;
+        }
+        .raven-staff-threads:hover, .raven-staff-threads:focus-visible {
+            background: #694932;
+            color: #fff4df;
+        }
+
         .raven-staff-status.available {
             color: #3F6138;
             background: rgba(63,97,56,.07);
@@ -1551,9 +1581,15 @@
 
 const staffGrid = staffSection?.querySelector(".grid");
 
+    function validThreadsURL(value) {
+        const url = String(value || "").trim();
+        return url.length <= 500 && /^https:\/\/(www\.)?threads\.(com|net)\/@[A-Za-z0-9._]+\/?$/.test(url);
+    }
+
     function renderStaffCard(person) {
 
         const imageURL = safeURL(person.image_url);
+        const threadsURL = validThreadsURL(person.threads_url) ? person.threads_url.trim() : "";
 
         const cropValue = (value, min, max, fallback) => {
             const n = value == null ? fallback : Number(value);
@@ -1649,11 +1685,10 @@ const staffGrid = staffSection?.querySelector(".grid");
 
                 ` : ""}
 
-                <span class="raven-staff-status ${status}">
-
-                    ${statusName}
-
-                </span>
+                <div class="raven-staff-social-row">
+                    <span class="raven-staff-status ${status}">${statusName}</span>
+                    ${threadsURL ? `<a class="raven-staff-threads" href="${E(threadsURL)}" target="_blank" rel="noopener noreferrer" aria-label="造訪 ${E(person.name)} 的 Threads 個人頁面（新分頁）" title="造訪 Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i> Threads</a>` : ""}
+                </div>
 
                 ${person.biography ? `
 
@@ -1709,6 +1744,7 @@ const staffGrid = staffSection?.querySelector(".grid");
                         en_title,
                         biography,
                         service_description,
+                        threads_url,
                         quote,
                         image_url,
                         image_position_x,

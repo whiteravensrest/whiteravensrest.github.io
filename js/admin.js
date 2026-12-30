@@ -55,6 +55,11 @@ function escapeHTML(value) {
 
 const E = escapeHTML;
 
+function validThreadsURL(value) {
+    const url = String(value || "").trim();
+    return url.length <= 500 && /^https:\/\/(www\.)?threads\.(com|net)\/@[A-Za-z0-9._]+\/?$/.test(url);
+}
+
 function safeImageURL(value) {
     try {
         const url = new URL(value);
@@ -1074,6 +1079,10 @@ function renderStaff() {
                     ${E(person.biography || "尚未設定介紹")}
                 </p>
 
+                ${validThreadsURL(person.threads_url) ? `
+                    <p class="muted"><a href="${E(person.threads_url.trim())}" target="_blank" rel="noopener noreferrer" style="color:inherit"><i class="fa-brands fa-threads" aria-hidden="true"></i> Threads 個人頁面 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+                ` : ""}
+
                 ${person.service_description?.trim() ? `
                     <div style="border-top:1px solid var(--bronze,#a98752);padding-top:12px;margin-top:12px">
                         <strong>服務內容</strong>
@@ -1636,6 +1645,9 @@ function openEditor(type, id = null) {
                 person.quote
             )}
 
+            ${field("Threads 個人連結（選填）", "threads_url", person.threads_url || "", "url")}
+            <p class="muted">請填寫 https://www.threads.com/@username 或 threads.net 的個人頁面網址，留空則不顯示。</p>
+
             ${uploadField(person.image_url)}
 
             ${staffCropField(person)}
@@ -1870,6 +1882,10 @@ $("editor-form").addEventListener(
                     throw new Error("請輸入員工名稱");
                 }
 
+                const threadsURL = get("threads_url");
+                if (threadsURL && !validThreadsURL(threadsURL)) {
+                    throw new Error("請輸入有效的 Threads 個人頁面網址");
+                }
                 const sortOrder = number("sort_order");
 
                 const uploaded = await uploadImage(
@@ -1891,6 +1907,7 @@ $("editor-form").addEventListener(
                     en_title: get("en_title"),
                     biography: get("biography"),
                     service_description: get("service_description"),
+                    threads_url: threadsURL,
                     quote: get("quote"),
                     image_url: imageURL,
                     image_position_x: staffCropValue(get("image_position_x"), 0, 100, 50),

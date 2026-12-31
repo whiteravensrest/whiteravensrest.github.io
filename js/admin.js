@@ -232,7 +232,7 @@ function applyPermissions() {
         state.profile?.name || "授權員工";
 
     $("session-role").textContent =
-        RAVEN_ROLES[state.account.role] || "員工";
+        (state.account.role === "owner" && state.user?.email === "staff10@white-raven.invalid") ? "完整管理權限" : (RAVEN_ROLES[state.account.role] || "員工");
 
     $("welcome-message").textContent =
         "歡迎回來，" + (
@@ -1148,7 +1148,7 @@ function renderAccounts() {
                     <td>${E(person?.name || "未綁定")}</td>
 
                     <td>
-                        ${E(RAVEN_ROLES[account.role])}
+                        ${E(account.role === "owner" && person?.name === "雪之寺羽狩" ? "完整管理權限" : RAVEN_ROLES[account.role])}
                     </td>
 
                     <td>
@@ -1707,7 +1707,7 @@ function openEditor(type, id = null) {
                 "系統權限",
                 "role",
                 [
-                    { value: "owner", label: "店長" },
+                    { value: "owner", label: "完整管理權限（owner）" },
                     { value: "manager", label: "管理員" },
                     { value: "staff", label: "一般員工" }
                 ],

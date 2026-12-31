@@ -1650,7 +1650,7 @@ const staffGrid = staffSection?.querySelector(".grid");
                     ${person.biography ? `<h4 class="staff-label">自我介紹</h4><p class="staff-text">${E(person.biography)}</p>` : ""}
                     ${person.service_description?.trim() ? `<div class="staff-service"><h4 class="staff-label">服務內容</h4><p class="staff-text">${E(person.service_description)}</p></div>` : ""}
                 </div></div>
-                ${person.quote?.trim() ? `<div class="staff-motto"><h4 class="staff-label">口頭禪</h4><div class="staff-quote">「${E(person.quote)}」</div></div>` : ""}
+                ${person.quote?.trim() ? `<div class="staff-motto"><div class="staff-quote">「${E(person.quote)}」</div></div>` : ""}
             </article>`;
     }
 

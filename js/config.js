@@ -34,7 +34,8 @@ const RAVEN_ACCOUNTS = Object.freeze({
     "椎名葵": "staff06@white-raven.invalid",
     "泉蓮": "staff07@white-raven.invalid",
     "春和咲": "staff08@white-raven.invalid",
-    "林檎子": "staff09@white-raven.invalid"
+    "林檎子": "staff09@white-raven.invalid",
+    "雪之寺羽狩": "staff10@white-raven.invalid"
 });
 
 // 系統權限名稱

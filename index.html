@@ -311,8 +311,8 @@
         #rv67 .dust{position:absolute;width:2px;height:2px;background:#fff3d3;border-radius:50%;box-shadow:0 0 5px 1px #ffe2a966;opacity:0;animation:rv67dust 7s linear infinite;animation-play-state:paused;pointer-events:none}
         .doors-opening #rv67 .dust{animation-play-state:running}
         #rv67 .welcome{position:relative;text-align:center;opacity:0;transform:scale(.95) translateY(8px);transition:opacity 1.4s,transform 2s;text-shadow:0 2px 10px #6f401b66;z-index:1}
-        #rv67 .welcome h2{font-size:clamp(22px,5vw,38px);letter-spacing:.23em;font-weight:500;margin:16px 0;color:#fff8e8}
-        #rv67 .welcome p{font-size:11px;letter-spacing:.2em;color:#fff0cc;margin:0}
+        #rv67 .welcome h2{font-size:clamp(22px,5vw,38px);letter-spacing:.23em;font-weight:500;margin:16px 0;color:#6F4A2D}
+        #rv67 .welcome p{font-size:11px;letter-spacing:.2em;color:#6F4A2D;margin:0}
         #rv67 .door{position:absolute;top:0;bottom:0;width:50%;z-index:2;cursor:pointer;transition:transform 2.45s cubic-bezier(.65,.04,.18,1);transform-style:preserve-3d;backface-visibility:visible;border:0;padding:0;background:transparent}
         #rv67 .door.left{left:0;transform-origin:left center} #rv67 .door.right{right:0;transform-origin:right center}
         #rv67 .door svg{width:100%;height:100%;display:block}
@@ -382,7 +382,7 @@ body:has(#page-cover.active-page)>.parchment-noise,body:has(#page-cover.active-p
 #page-cover .coast-corner.tl{top:8px;left:21px}#page-cover .coast-corner.tr{top:8px;right:8px;transform:rotate(90deg)}#page-cover .coast-corner.bl{bottom:8px;left:21px;transform:rotate(-90deg)}#page-cover .coast-corner.br{bottom:8px;right:8px;transform:rotate(180deg)}
 #page-cover .coast-compass{position:absolute;top:21px;right:20px;width:88px;height:88px;opacity:.22;color:#80582c;pointer-events:none;z-index:-1}
 #page-cover .coast-address{display:inline-flex;border:0;border-block:1px solid #a7834e;border-radius:0;padding:6px 13px;color:#803c2b;font-size:11px;letter-spacing:1.8px;background:none;box-shadow:none;font-weight:400;margin:0}
-#page-cover .coast-medallion{width:90px;height:90px;margin:22px auto 12px;padding:0;border:7px ridge #b58b4e;background:radial-gradient(circle at 35% 30%,#58341d,#26160e 80%);box-shadow:0 4px 9px #3c281f55,inset 0 0 0 2px #e0ba70}
+#page-cover .coast-medallion{width:90px;height:90px;margin:22px auto 12px;padding:0;border:7px solid transparent;background:radial-gradient(circle at 35% 30%,#58341d,#26160e 80%) padding-box,linear-gradient(135deg,#ffe0a0 0%,#b88b46 45%,#edc479 70%,#795324 100%) border-box;box-shadow:0 4px 9px #3c281f55,inset 0 0 0 2px #e0ba70}
 #page-cover .coast-medallion>div{background:transparent;padding:0;border:0;box-shadow:none}
 #page-cover h1{font-size:clamp(29px,7vw,57px);margin:10px 0 5px;font-weight:700;line-height:1.2;letter-spacing:.16em;color:#49301d;text-shadow:0 1px #fff5dc}
 #page-cover .coast-english{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(9px,2.2vw,14px);letter-spacing:.24em;color:#72512d;margin:0}

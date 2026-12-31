@@ -495,6 +495,47 @@ body:has(#page-staff.active-page)>.parchment-noise{opacity:.09}
 #staff-photo-dialog .staff-caption{text-align:center;padding:10px;overflow-wrap:anywhere}
 @media(max-width:760px){#page-staff .staff-grid{grid-template-columns:1fr;gap:15px}#page-staff .staff-person{padding:20px 18px}}
 
+
+/* C — 旅人預約卷：僅作用於預約頁 */
+body.tavern-entered:has(#page-reserve.active-page){background-color:#c3a982;background-image:radial-gradient(ellipse at 50% 25%,#d4c19d,#c2a780 80%);background-attachment:fixed}
+body:has(#page-reserve.active-page)>.parchment-vignette{display:none}
+body:has(#page-reserve.active-page)>.parchment-noise{opacity:.08}
+#page-reserve{color:#49301d;padding-bottom:100px}
+#page-reserve .reserve-wrap{max-width:1050px}
+#page-reserve .reserve-heading{max-width:650px;margin:0 auto 28px;padding:20px 15px;border-block:2px solid #a17e49;background:linear-gradient(90deg,#e4c59155,#f5dfb7,#e4c59155)}
+#page-reserve .reserve-heading h2{color:#49301d!important;font-size:clamp(23px,3vw,34px)}
+#page-reserve .reserve-heading p,#page-reserve .reserve-heading>span{color:#6f4a2d!important}
+#page-reserve .reserve-layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(220px,1fr);gap:25px;align-items:start}
+#page-reserve .reserve-scroll{position:relative;min-width:0;padding:13px 0;filter:drop-shadow(0 6px 7px #462b1b33)}
+#page-reserve .reserve-scroll:before,#page-reserve .reserve-scroll:after{content:"";position:absolute;left:-6px;right:-6px;height:19px;z-index:4;border-radius:9px;background:linear-gradient(#8f6636,#e7c58d 25%,#c39b64 58%,#79552e);border-inline:9px solid #805a31;box-shadow:0 3px 5px #462b1b55;pointer-events:none}
+#page-reserve .reserve-scroll:before{top:0}#page-reserve .reserve-scroll:after{bottom:0}
+#page-reserve .reserve-paper{position:relative;isolation:isolate;min-width:0;padding:28px 25px 32px;background:radial-gradient(ellipse at center,#f9e9c6,#e3c58e 88%,#c5a06a)}
+#page-reserve .reserve-paper:before{content:"";position:absolute;inset:12px;border-inline:1px solid #ae895555;pointer-events:none;z-index:-1}
+#page-reserve .reserve-contracthead{text-align:center;border-bottom:1px solid #b18a5366;padding-bottom:17px;margin-bottom:19px}
+#page-reserve .reserve-quill{font-size:32px;color:#8c6135;margin-bottom:7px}
+#page-reserve .reserve-contracthead span,#page-reserve .reserve-kicker{font-size:10px;letter-spacing:2px;color:#6f4a2d}
+#page-reserve .reserve-contracthead h3{font-size:22px;letter-spacing:2px;color:#49301d!important;margin:7px 0}
+#page-reserve .reserve-contracthead p{font-size:13px;line-height:1.8;color:#6f4a2d}
+#page-reserve .reserve-section{display:flex;align-items:center;gap:8px;color:#803c2b!important;font-weight:700;font-size:14px;letter-spacing:1px}
+#page-reserve .reserve-section:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#b08a55,transparent)}
+#page-reserve #reservation-form label{color:#624025!important;line-height:1.6}
+#page-reserve #reservation-form input,#page-reserve #reservation-form select,#page-reserve #reservation-form textarea{min-width:0;width:100%;color:#49301d!important;background:#fff1d5c9;border:1px solid #ad8b57;border-radius:2px;color-scheme:light}
+#page-reserve #reservation-form input::placeholder,#page-reserve #reservation-form textarea::placeholder{color:#795737;opacity:1}
+#page-reserve #reservation-form input:focus,#page-reserve #reservation-form select:focus,#page-reserve #reservation-form textarea:focus{border-color:#854331;box-shadow:0 0 0 2px #85433120;background:#fff4db}
+#page-reserve #reservation-form button[type=submit]{background:linear-gradient(#63412a,#3d291c);color:#fff0cf!important;border:3px double #c29a5b;border-radius:2px;font-size:clamp(13px,1.5vw,16px);white-space:normal;line-height:1.6;padding:12px 17px}
+#page-reserve .reserve-side{display:flex;flex-direction:column;gap:18px;min-width:0}
+#page-reserve .reserve-panel{position:relative;padding:19px 16px;background:radial-gradient(ellipse at top,#f7e8c6,#e8cda0 82%,#d2ae78);border-block:1px solid #a98550;border-radius:0 0 10px 10px;box-shadow:0 5px 10px #67462333;min-width:0}
+#page-reserve .reserve-panel h3{font-size:18px;color:#49301d!important;letter-spacing:1px;border-bottom:1px solid #b18a5377;padding:7px 0 10px;margin-bottom:10px}
+#page-reserve .reserve-panel p{font-size:13px;line-height:1.85;color:#624025;margin:10px 0}
+#page-reserve .reserve-panel dl>div{display:flex;justify-content:space-between;align-items:start;gap:10px;padding:9px 0;border-bottom:1px dashed #b18a5355;font-size:13px}
+#page-reserve .reserve-panel dt{color:#6f4a2d;flex-shrink:0}#page-reserve .reserve-panel dd{color:#49301d;font-weight:700;text-align:right;overflow-wrap:anywhere;min-width:0}
+#page-reserve #reservation-receipt h3{color:#49301d!important}
+body:has(#page-reserve.active-page) header.tavern-interior-shell>div>button:first-child{background:linear-gradient(140deg,#96643d,#654022);border:3px double #be995e;color:#f8e4bc;box-shadow:0 4px 8px #301b1733;border-radius:3px;padding:10px 15px}
+body:has(#page-reserve.active-page) header.tavern-interior-shell>div>button:first-child span{color:#f8e4bc}
+body:has(#page-reserve.active-page) #open-drawer-btn{background:linear-gradient(#f0deb8,#ceb180);border:3px double #98713e;border-radius:2px;color:#48301c}
+body:has(#page-reserve.active-page) #bard-music-widget{background:linear-gradient(125deg,#f1dfbe,#d4b37c);border:4px double #97703b;color:#4a301e;box-shadow:0 5px 10px #301b1433;border-radius:3px}
+@media(max-width:760px){#page-reserve .reserve-layout{grid-template-columns:1fr;gap:23px}#page-reserve .reserve-paper{padding:24px 19px 28px}}
+
 </style>
     <link rel="icon" type="image/png" href="data:image/png;base64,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">
 </head>
@@ -889,8 +930,8 @@ body:has(#page-staff.active-page)>.parchment-noise{opacity:.09}
 
         <!-- ==================== 分頁 Ⅳ：席位預約契書 (Reservation Page) ==================== -->
         <section id="page-reserve" data-page="reserve" class="page-view py-4 sm:py-8 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-4xl mx-auto">
-                <div class="text-center mb-10">
+            <div class="reserve-wrap mx-auto">
+                <div class="reserve-heading text-center mb-10">
                     <span class="font-display text-xs tracking-[0.3em] text-bronze-dark uppercase block mb-2">Parchment of Passage · 卷宗 Ⅳ</span>
                     <h2 class="text-3xl sm:text-4xl font-bold text-ink tracking-widest">席位預約契書</h2>
                     <p class="text-ink-muted text-sm sm:text-base mt-2">寫下您的冒險者名號與造訪時辰，白鴉信使將為您在奧汀海霧村 10區 7號保留席次</p>
@@ -901,15 +942,13 @@ body:has(#page-staff.active-page)>.parchment-noise{opacity:.09}
                     </div>
                 </div>
 
-                <div class="manuscript-card double-ornate-border rounded-lg p-6 sm:p-12 relative overflow-hidden">
-                    <span class="brass-rivet top-2.5 left-2.5"></span>
-                    <span class="brass-rivet top-2.5 right-2.5"></span>
-                    <span class="brass-rivet bottom-2.5 left-2.5"></span>
-                    <span class="brass-rivet bottom-2.5 right-2.5"></span>
-                    <div class="aged-stain w-44 h-44 -bottom-12 -right-12"></div>
-
+                <div class="reserve-layout">
+                <div class="reserve-scroll">
+                <div class="reserve-paper">
+                    <div class="reserve-contracthead"><div aria-hidden="true" class="reserve-quill"><i class="fa-solid fa-feather-pointed"></i></div><span>GUEST RESERVATION</span><h3>旅人席位登記</h3><p>請於下方留下您的資訊，館務人員將為您確認預約事宜。</p></div>
                     <!-- 預訂表單 -->
                     <form id="reservation-form" class="space-y-6">
+                        <h4 class="reserve-section">Ⅰ. 旅人資訊</h4>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                             <div>
                                 <label for="guest-name" class="block text-sm font-bold text-ink tracking-wider mb-2">
@@ -927,6 +966,7 @@ body:has(#page-staff.active-page)>.parchment-noise{opacity:.09}
                             </div>
                         </div>
 
+                        <h4 class="reserve-section">Ⅱ. 預約席位</h4>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
                             <div>
                                 <label for="res-date" class="block text-sm font-bold text-ink tracking-wider mb-2">
@@ -967,6 +1007,7 @@ body:has(#page-staff.active-page)>.parchment-noise{opacity:.09}
                             </select>
                         </div>
 
+                        <h4 class="reserve-section">Ⅲ. 旅人備註</h4>
                         <div>
                             <label for="res-notes" class="block text-sm font-bold text-ink tracking-wider mb-2">
                                 <i class="fa-solid fa-pen-nib text-wax mr-1.5"></i>備註
@@ -1017,6 +1058,12 @@ body:has(#page-staff.active-page)>.parchment-noise{opacity:.09}
                             </button>
                         </div>
                     </div>
+                </div>
+                </div>
+                <aside class="reserve-side">
+                    <div class="reserve-panel"><span class="reserve-kicker">TAVERN NOTICE</span><h3>館務預約須知</h3><p>◆ 酒館位於奧汀伺服器 · 海霧村 10區 7號。</p><p>◆ 營業時間 21:00 至 24:00。</p><p>◆ 請留下正確的冒險者名號及聯絡方式。</p><p>◆ 席位預約須經館務人員確認。</p></div>
+                    <div class="reserve-panel" id="reserve-live-summary"><span class="reserve-kicker">YOUR RESERVATION</span><h3>契書摘要</h3><dl><div><dt>旅人</dt><dd id="reserve-summary-name">尚未填寫</dd></div><div><dt>席位</dt><dd id="reserve-summary-zone">二樓包廂</dd></div><div><dt>日期</dt><dd id="reserve-summary-date">尚未選擇</dd></div><div><dt>時辰</dt><dd id="reserve-summary-time">21:00</dd></div><div><dt>人數</dt><dd id="reserve-summary-guests">2 位冒險夥伴</dd></div></dl><p>填寫契書時，摘要將即時更新。</p></div>
+                </aside>
                 </div>
             </div>
         </section>
@@ -1970,5 +2017,13 @@ body:has(#page-staff.active-page)>.parchment-noise{opacity:.09}
     <!-- White Raven frontend -->
     <script src="./js/frontend.js?v=20261231-staff-a2-1"></script>
 
+<script>
+// Read-only preview; does not submit or modify reservation data.
+(()=>{const form=document.getElementById('reservation-form');if(!form)return;
+const fields=[['guest-name','name','尚未填寫'],['res-zone','zone','二樓包廂'],['res-date','date','尚未選擇'],['res-time','time','尚未選擇'],['res-guests','guests','尚未選擇']];
+function sync(){for(const [id,key,fallback] of fields){const source=document.getElementById(id),target=document.getElementById('reserve-summary-'+key);if(source&&target)target.textContent=source.value.trim()||fallback;}}
+form.addEventListener('input',sync);form.addEventListener('change',sync);form.addEventListener('reset',()=>queueMicrotask(sync));document.getElementById('reset-reservation-btn')?.addEventListener('click',()=>queueMicrotask(sync));document.querySelectorAll('[data-nav="reserve"]').forEach(b=>b.addEventListener('click',()=>queueMicrotask(sync)));sync();
+})();
+</script>
 </body>
 </html>

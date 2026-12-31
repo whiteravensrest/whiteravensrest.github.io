@@ -712,7 +712,7 @@
         $("identity-title").textContent = title;
 
         $("identity-role").textContent =
-            ROLES[profile.role] || "員工";
+            (profile.role === "owner" && state.user?.email === "staff10@white-raven.invalid") ? "完整管理權限" : (ROLES[profile.role] || "員工");
 
         $("profile-name").value = name;
 

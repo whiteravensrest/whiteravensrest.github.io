@@ -428,10 +428,15 @@
             state.crop
         );
 
-        applyImageCrop(
-            $("preview-image"),
-            state.crop
-        );
+        const publicImage = $("preview-image");
+        publicImage.style.position = "static";
+        publicImage.style.inset = "auto";
+        publicImage.style.width = "100%";
+        publicImage.style.height = "100%";
+        publicImage.style.objectFit = "cover";
+        publicImage.style.objectPosition = `${state.crop.x}% ${state.crop.y}%`;
+        publicImage.style.transformOrigin = `${state.crop.x}% ${state.crop.y}%`;
+        publicImage.style.transform = `scale(${state.crop.zoom / 100})`;
 
     }
 
@@ -487,6 +492,30 @@
     // 照片顯示
     // ==========================================
 
+    function syncPublicPhotoControls(visible) {
+        $("preview-photo-button").disabled = !visible;
+        $("preview-zoom").hidden = !visible;
+        $("preview-photo-hint").hidden = !visible;
+    }
+
+    function setupPublicPhotoDialog() {
+        const button = $("preview-photo-button");
+        const dialog = $("profile-preview-photo-dialog");
+        if (!button || !dialog) return;
+        button.addEventListener("click", () => {
+            const image = $("preview-image");
+            if (image.hidden || !image.src) return;
+            dialog.querySelector("img").src = image.src;
+            dialog.querySelector(".staff-caption").textContent = $("preview-name").textContent;
+            dialog.showModal();
+        });
+        dialog.querySelector("button").addEventListener("click", () => dialog.close());
+        dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+        dialog.addEventListener("close", () => dialog.querySelector("img").removeAttribute("src"));
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupPublicPhotoDialog, { once: true });
+    else setupPublicPhotoDialog();
+
     function displayImage(
         imageId,
         placeholderId,
@@ -506,6 +535,7 @@
         image.onload = null;
         image.onerror = null;
 
+        if (imageId === "preview-image") syncPublicPhotoControls(false);
         if (!url) {
 
             image.hidden = true;
@@ -528,6 +558,7 @@
             image.hidden = false;
 
             placeholder.hidden = true;
+            if (imageId === "preview-image") syncPublicPhotoControls(true);
 
             if (onReady) {
                 onReady();
@@ -547,6 +578,7 @@
             image.hidden = true;
 
             placeholder.hidden = false;
+            if (imageId === "preview-image") syncPublicPhotoControls(false);
 
             if (imageId === "photo-preview") {
 
@@ -657,7 +689,7 @@
             STATUS[currentStatus];
 
         $("preview-service").className =
-            "preview-service " + currentStatus;
+            "raven-staff-status " + currentStatus;
 
     }
 
@@ -689,7 +721,8 @@
         $("preview-name").textContent = name;
 
         $("preview-en-name").textContent =
-            profile.en_name || "";
+            [profile.en_name, profile.en_title].filter(Boolean).join(" · ");
+        $("preview-en-name").hidden = !$("preview-en-name").textContent;
 
         $("preview-role").textContent = title;
 
@@ -732,9 +765,8 @@
 
         $("preview-biography").textContent =
 
-            biography.trim() ||
-
-            "尚未設定個人介紹。";
+            biography;
+        $("preview-biography-section").hidden = !biography.trim();
 
         const serviceDescription =
             $("profile-service-description").value.trim();
@@ -767,6 +799,7 @@
 
         quoteElement.hidden =
             !quote.trim();
+        $("preview-motto").hidden = !quote.trim();
 
     }
 

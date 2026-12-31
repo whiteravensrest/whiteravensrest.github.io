@@ -1641,89 +1641,55 @@ const staffGrid = staffSection?.querySelector(".grid");
             `;
 
         return `
-
-            <article class="manuscript-card rounded-lg p-6 sm:p-8 text-center flex flex-col items-center hover:-translate-y-1 transition-transform duration-300">
-
-                <span class="brass-rivet top-2 left-2"></span>
-
-                <span class="brass-rivet top-2 right-2"></span>
-
-                <div class="w-36 h-44 rounded-[50%] border-2 border-bronze p-2 bg-parchment-light shadow-inner mb-5 relative">
-
-                    <div class="w-full h-full rounded-[50%] border border-wax/40 overflow-hidden bg-parchment-dark/60 flex items-center justify-center">
-
-                        ${portrait}
-
-                    </div>
-
-                    <span class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-ink text-parchment-light text-[11px] tracking-widest whitespace-nowrap border border-bronze">
-
-                        ${E(person.title || "駐館人員")}
-
-                    </span>
-
-                </div>
-
-                <h3 class="text-xl sm:text-2xl font-bold text-ink tracking-wider mt-2">
-
-                    ${E(person.name)}
-
-                </h3>
-
-                ${person.en_name || person.en_title ? `
-
-                    <p class="font-display text-xs tracking-[0.2em] text-bronze-dark uppercase mt-2">
-
-                        ${E(
-                            [
-                                person.en_name,
-                                person.en_title
-                            ].filter(Boolean).join(" · ")
-                        )}
-
-                    </p>
-
-                ` : ""}
-
-                <div class="raven-staff-social-row">
-                    <span class="raven-staff-status ${status}">${statusName}</span>
-                    ${threadsURL ? `<a class="raven-staff-threads" href="${E(threadsURL)}" target="_blank" rel="noopener noreferrer" aria-label="造訪 ${E(person.name)} 的 Threads 個人頁面（新分頁）" title="造訪 Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i> Threads</a>` : ""}
-                </div>
-
-                ${person.biography ? `
-
-                    <p class="text-ink-light text-sm sm:text-base leading-relaxed flex-1 whitespace-pre-line">
-
-                        ${E(person.biography)}
-
-                    </p>
-
-                ` : ""}
-
-                ${person.service_description?.trim() ? `
-
-                    <div class="mt-4 pt-3 border-t border-bronze/35 w-full">
-                        <h4 class="text-wax font-semibold tracking-wider text-sm mb-2">服務內容</h4>
-                        <p class="text-ink-light text-sm sm:text-base leading-relaxed whitespace-pre-wrap" style="overflow-wrap:anywhere">${E(person.service_description)}</p>
-                    </div>
-
-                ` : ""}
-
-                ${person.quote ? `
-
-                    <div class="mt-5 pt-3 border-t border-bronze/35 w-full text-xs text-wax font-semibold tracking-wider">
-
-                        「${E(person.quote)}」
-
-                    </div>
-
-                ` : ""}
-
-            </article>
-
-        `;
-
+            <article class="staff-person">
+                <header class="staff-head"><div><h3 class="staff-name">${E(person.name)}</h3><div class="staff-role">${E(person.title || "駐館人員")}</div>${person.en_name || person.en_title ? `<div class="staff-en">${E([person.en_name,person.en_title].filter(Boolean).join(" · "))}</div>` : ""}</div><span class="raven-staff-status ${status}">${statusName}</span></header>
+                <div class="staff-body"><div class="staff-portraitcol">
+                    ${imageURL ? `<button type="button" class="staff-photo" data-staff-photo="${E(imageURL)}" data-staff-name="${E(person.name)}" aria-label="放大 ${E(person.name)} 的照片"><span class="staff-photo-inner">${portrait}</span><span class="staff-zoom"><i class="fa-solid fa-expand" aria-hidden="true"></i></span></button><div class="staff-hint">點擊照片放大</div>` : `<div class="staff-photo"><div class="staff-photo-inner">${portrait}</div></div>`}
+                    ${threadsURL ? `<a class="raven-staff-threads" href="${E(threadsURL)}" target="_blank" rel="noopener noreferrer" aria-label="造訪 ${E(person.name)} 的 Threads 個人頁面（新分頁）"><i class="fa-brands fa-threads" aria-hidden="true"></i> Threads ↗</a>` : ""}
+                </div><div>
+                    ${person.biography ? `<h4 class="staff-label">自我介紹</h4><p class="staff-text">${E(person.biography)}</p>` : ""}
+                    ${person.service_description?.trim() ? `<div class="staff-service"><h4 class="staff-label">服務內容</h4><p class="staff-text">${E(person.service_description)}</p></div>` : ""}
+                </div></div>
+                ${person.quote?.trim() ? `<div class="staff-motto"><h4 class="staff-label">口頭禪</h4><div class="staff-quote">「${E(person.quote)}」</div></div>` : ""}
+            </article>`;
     }
+
+    let publicStaffPeople = [];
+    let publicStaffFilter = "all";
+    function renderStaffRoster() {
+        const visible = publicStaffPeople.filter(p => publicStaffFilter === "all" || ["available", "busy"].includes(p.service_status));
+        const count = $("staff-count");
+        if (count) count.textContent = `駐館名冊 · 共 ${visible.length} 位`;
+        staffGrid.className = "grid staff-grid";
+        staffGrid.innerHTML = visible.length ? visible.map(renderStaffCard).join("") : `<div class="raven-db-empty col-span-full">${publicStaffFilter === "online" ? "目前沒有值勤中的人員。" : "駐館人員名冊目前尚未公開。"}</div>`;
+    }
+    staffSection?.querySelectorAll("[data-staff-filter]").forEach(button => button.addEventListener("click", () => {
+        publicStaffFilter = button.dataset.staffFilter;
+        staffSection.querySelectorAll("[data-staff-filter]").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+        renderStaffRoster();
+    }));
+    staffGrid?.addEventListener("click", event => {
+        const button = event.target.closest("button[data-staff-photo]");
+        if (!button) return;
+        const url = safeURL(button.dataset.staffPhoto);
+        if (!url) return;
+        let dialog = $("staff-photo-dialog");
+        if (!dialog) {
+            dialog = document.createElement("dialog");
+            dialog.id = "staff-photo-dialog";
+            dialog.setAttribute("aria-label", "駐館人員照片");
+            dialog.innerHTML = '<button type="button" class="staff-close" aria-label="關閉照片">×</button><img alt=""><p class="staff-caption"></p>';
+            document.body.appendChild(dialog);
+            dialog.querySelector("button").addEventListener("click", () => dialog.close());
+            dialog.addEventListener("click", e => { if (e.target === dialog) { const rect = dialog.getBoundingClientRect(); if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close(); } });
+            dialog.addEventListener("close", () => { dialog.querySelector("img").removeAttribute("src"); });
+        }
+        const image = dialog.querySelector("img");
+        image.src = url;
+        image.alt = button.dataset.staffName || "駐館人員照片";
+        dialog.querySelector(".staff-caption").textContent = button.dataset.staffName || "";
+        if (!dialog.open) dialog.showModal();
+    });
 
     async function loadPublicStaff() {
 
@@ -1770,22 +1736,8 @@ const staffGrid = staffSection?.querySelector(".grid");
 
             }
 
-            staffGrid.className =
-                "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8";
-
-            staffGrid.innerHTML = people?.length
-
-                ? people.map(renderStaffCard).join("")
-
-                : `
-
-                    <div class="raven-db-empty col-span-full">
-
-                        駐館人員名冊目前尚未公開。
-
-                    </div>
-
-                `;
+            publicStaffPeople = Array.isArray(people) ? people : [];
+            renderStaffRoster();
 
         } catch (error) {
 
